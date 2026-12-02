@@ -1,0 +1,58 @@
+name: Website
+
+# Builds site/ with the bundled fonts and icons, and publishes it to GitHub
+# Pages. Runs on main when the site or its assets change, and by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - public/fonts/**
+      - public/icon/**
+      - scripts/ci/build-site.sh
+      - scripts/site-seo.mjs
+      - package.json
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time. A newer run waits; a running publish is never cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the website
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build _site
+        run: bash scripts/ci/build-site.sh
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # The only job that can publish: Pages needs these two permissions.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
