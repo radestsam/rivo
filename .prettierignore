@@ -1,0 +1,12 @@
+# Files that Prettier must not format. Generated, vendored or owned by
+# another tool.
+node_modules/
+.output/
+.wxt/
+public/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+# The build plan is kept as the maintainer wrote it.
+docs/BUILD_PLAN.md
+_site/
