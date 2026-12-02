@@ -1,0 +1,18 @@
+node_modules/
+.output/
+.wxt/
+stats.html
+playwright-report/
+test-results/
+.DS_Store
+.env
+.env.*
+*.log
+web-ext.config.ts
+
+# Agent files, local to each clone. See CLAUDE.md.
+TASKS.md
+notes/
+
+# The built website. See scripts/ci/build-site.sh.
+_site/
