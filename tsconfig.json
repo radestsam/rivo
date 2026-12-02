@@ -1,0 +1,12 @@
+{
+    "extends": "./.wxt/tsconfig.json",
+    "compilerOptions": {
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitOverride": true,
+        "jsx": "react-jsx",
+        "jsxImportSource": "preact",
+        "types": ["vitest/globals", "@testing-library/jest-dom"]
+    },
+    "include": [".wxt/wxt.d.ts", "entrypoints", "src", "tests", "scripts", "*.ts"]
+}
