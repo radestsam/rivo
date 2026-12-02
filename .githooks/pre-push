@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+# Pre-push hook: run the checks that CI runs, before the push rather than after.
+#
+# The set takes about half a minute. Finding a failure here costs that; finding
+# it in CI costs a round trip and a red commit on the branch.
+#
+# The build, the smoke test and the Docker linters stay in CI. Run them with
+# `make check` and `make lint-workflows`.
+#
+# To push anyway: git push --no-verify
+
+set -uo pipefail
+
+FAILED=0
+LOG="$(mktemp)"
+trap 'rm -f "$LOG"' EXIT
+
+run() {
+    local label="$1"
+    shift
+
+    if "$@" >"$LOG" 2>&1; then
+        echo "  ✅ ${label}"
+    else
+        echo "  ❌ ${label}"
+        sed 's/^/     /' "$LOG" | tail -25
+        FAILED=1
+    fi
+}
+
+if [ ! -x ./node_modules/.bin/vitest ]; then
+    echo "⚠️  Dependencies are not installed. Skipping the checks."
+    exit 0
+fi
+
+echo "Running the checks CI runs..."
+
+run "formatting" ./node_modules/.bin/prettier --check .
+run "lint" ./node_modules/.bin/eslint .
+run "types" ./node_modules/.bin/tsc --noEmit
+run "tests" ./node_modules/.bin/vitest run
+
+if command -v shellcheck >/dev/null 2>&1; then
+    run "shell scripts" shellcheck --severity=warning -x .githooks/pre-commit .githooks/pre-push scripts/ci/*.sh
+else
+    echo "  -- shell scripts (shellcheck not installed; CI will run it)"
+fi
+
+if [ "$FAILED" -ne 0 ]; then
+    echo ""
+    echo "Push stopped. Fix the above, or use 'git push --no-verify' to push anyway."
+    exit 1
+fi
+
+echo "All checks passed."
+exit 0
