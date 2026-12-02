@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
+First public release. Version 0.1.0 was a private test build.
+
 ### Added
 
 - New Tab page with one task list: add, edit inline, complete, restore and delete with Undo.
@@ -14,3 +18,6 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - JSON backup export and validated import that replaces local data after confirmation.
 - Bundled Estedad and Noto Sans fonts. No network requests.
 - Website in English and Persian, published to GitHub Pages.
+- The tab title shows the number of open tasks.
+- `/` focuses the new-task field. Ctrl+Z or Cmd+Z restores the last deleted task.
+- Clicking outside the settings dialog closes it.
