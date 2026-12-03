@@ -37,4 +37,5 @@ Record the results in [browser-compatibility.md](browser-compatibility.md).
 - [ ] Chrome Web Store: deferred, see [decisions.md](decisions.md). Chrome users load the
       Chrome zip unpacked, as `README.md` tells them.
 - [ ] Firefox AMO: upload `rivo-<version>-firefox.zip` and `rivo-<version>-sources.zip`.
-- [ ] Store listings name the single permission and link to `PRIVACY.md`.
+- [ ] Store listings name the single permission and link to `PRIVACY.md`. The text, reviewer
+      notes and screenshots are in [store-listing.md](store-listing.md).
