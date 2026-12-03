@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-03
+
+First release in the Firefox Add-ons store. No code changes. Versions 0.1.0 and 0.1.1
+were used by private test builds on addons.mozilla.org.
+
 ## [0.1.1] - 2026-12-03
 
 First public release. Version 0.1.0 was a private test build.

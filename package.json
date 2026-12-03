@@ -1,7 +1,7 @@
 {
     "name": "rivo",
     "description": "A private, local and minimal to-do list in your browser's New Tab page.",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "private": true,
     "type": "module",
     "license": "MIT",
