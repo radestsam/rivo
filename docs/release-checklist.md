@@ -33,7 +33,8 @@ Record the results in [browser-compatibility.md](browser-compatibility.md).
 
 ## Store uploads (manual)
 
-- [ ] Chrome Web Store: upload `rivo-<version>-chrome.zip`.
-- [ ] Edge Add-ons: upload the same Chrome zip.
+- [ ] Edge Add-ons: upload `rivo-<version>-chrome.zip`.
+- [ ] Chrome Web Store: deferred, see [decisions.md](decisions.md). Chrome users load the
+      Chrome zip unpacked, as `README.md` tells them.
 - [ ] Firefox AMO: upload `rivo-<version>-firefox.zip` and `rivo-<version>-sources.zip`.
 - [ ] Store listings name the single permission and link to `PRIVACY.md`.
