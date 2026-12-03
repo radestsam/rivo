@@ -10,14 +10,14 @@
  * last write wins.
  */
 export const SCHEMA_VERSION = 1;
-export const SCHEMA_VERSION_KEY = 'meta:schemaVersion';
-export const SETTINGS_KEY = 'settings:v1';
-export const TASK_KEY_PREFIX = 'task:';
+export const SCHEMA_VERSION_KEY = "meta:schemaVersion";
+export const SETTINGS_KEY = "settings:v1";
+export const TASK_KEY_PREFIX = "task:";
 
 export function taskKey(id: string): string {
-  return `${TASK_KEY_PREFIX}${id}`;
+    return `${TASK_KEY_PREFIX}${id}`;
 }
 
 export function isTaskKey(key: string): boolean {
-  return key.startsWith(TASK_KEY_PREFIX);
+    return key.startsWith(TASK_KEY_PREFIX);
 }

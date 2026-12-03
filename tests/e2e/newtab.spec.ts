@@ -1,62 +1,63 @@
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
-import { chromium, expect, test, type BrowserContext } from '@playwright/test';
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { chromium, expect, test, type BrowserContext } from "@playwright/test";
 
-const extensionPath = path.resolve('.output/chrome-mv3');
+const extensionPath = path.resolve(".output/chrome-mv3");
 
 /** Starts Chromium with Rivo loaded and records every request that leaves the browser. */
 async function launch(userDataDir: string, remoteRequests: string[]): Promise<BrowserContext> {
-  const context = await chromium.launchPersistentContext(userDataDir, {
-    channel: 'chromium',
-    args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
-  });
-  context.on('request', (request) => {
-    if (!/^(chrome-extension|chrome|data|blob):/.test(request.url())) remoteRequests.push(request.url());
-  });
-  return context;
+    const context = await chromium.launchPersistentContext(userDataDir, {
+        channel: "chromium",
+        args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
+    });
+    context.on("request", (request) => {
+        if (!/^(chrome-extension|chrome|data|blob):/.test(request.url()))
+            remoteRequests.push(request.url());
+    });
+    return context;
 }
 
-test('New Tab shows Rivo, keeps tasks across restarts and makes no remote requests', async () => {
-  const userDataDir = await mkdtemp(path.join(tmpdir(), 'rivo-e2e-'));
-  const remoteRequests: string[] = [];
-  try {
-    let context = await launch(userDataDir, remoteRequests);
+test("New Tab shows Rivo, keeps tasks across restarts and makes no remote requests", async () => {
+    const userDataDir = await mkdtemp(path.join(tmpdir(), "rivo-e2e-"));
+    const remoteRequests: string[] = [];
+    try {
+        let context = await launch(userDataDir, remoteRequests);
 
-    let page = await context.newPage();
-    await page.goto('chrome://newtab/');
-    await expect(page.getByRole('heading', { name: 'Rivo' })).toBeVisible();
+        let page = await context.newPage();
+        await page.goto("chrome://newtab/");
+        await expect(page.getByRole("heading", { name: "Rivo" })).toBeVisible();
 
-    const input = page.getByRole('textbox', { name: 'New task' });
-    await input.fill('Buy milk');
-    await input.press('Enter');
-    await input.fill('ارسال API به سرور');
-    await input.press('Enter');
-    await expect(page.getByRole('checkbox', { name: 'Buy milk' })).toBeVisible();
-    await expect(page.getByText('2 tasks left')).toBeVisible();
+        const input = page.getByRole("textbox", { name: "New task" });
+        await input.fill("Buy milk");
+        await input.press("Enter");
+        await input.fill("ارسال API به سرور");
+        await input.press("Enter");
+        await expect(page.getByRole("checkbox", { name: "Buy milk" })).toBeVisible();
+        await expect(page.getByText("2 tasks left")).toBeVisible();
 
-    await page.getByRole('checkbox', { name: 'Buy milk' }).check();
-    await expect(page.getByText('1 task left')).toBeVisible();
+        await page.getByRole("checkbox", { name: "Buy milk" }).check();
+        await expect(page.getByText("1 task left")).toBeVisible();
 
-    // A second New Tab page sees changes from the first.
-    const second = await context.newPage();
-    await second.goto('chrome://newtab/');
-    await expect(second.getByRole('checkbox', { name: 'Buy milk' })).toBeChecked();
-    await page.getByRole('textbox', { name: 'New task' }).fill('From page one');
-    await page.getByRole('textbox', { name: 'New task' }).press('Enter');
-    await expect(second.getByRole('checkbox', { name: 'From page one' })).toBeVisible();
+        // A second New Tab page sees changes from the first.
+        const second = await context.newPage();
+        await second.goto("chrome://newtab/");
+        await expect(second.getByRole("checkbox", { name: "Buy milk" })).toBeChecked();
+        await page.getByRole("textbox", { name: "New task" }).fill("From page one");
+        await page.getByRole("textbox", { name: "New task" }).press("Enter");
+        await expect(second.getByRole("checkbox", { name: "From page one" })).toBeVisible();
 
-    // Restart the browser with the same profile.
-    await context.close();
-    context = await launch(userDataDir, remoteRequests);
-    page = await context.newPage();
-    await page.goto('chrome://newtab/');
-    await expect(page.getByRole('checkbox', { name: 'Buy milk' })).toBeChecked();
-    await expect(page.getByRole('checkbox', { name: 'ارسال API به سرور' })).not.toBeChecked();
-    await context.close();
+        // Restart the browser with the same profile.
+        await context.close();
+        context = await launch(userDataDir, remoteRequests);
+        page = await context.newPage();
+        await page.goto("chrome://newtab/");
+        await expect(page.getByRole("checkbox", { name: "Buy milk" })).toBeChecked();
+        await expect(page.getByRole("checkbox", { name: "ارسال API به سرور" })).not.toBeChecked();
+        await context.close();
 
-    expect(remoteRequests).toEqual([]);
-  } finally {
-    await rm(userDataDir, { recursive: true, force: true });
-  }
+        expect(remoteRequests).toEqual([]);
+    } finally {
+        await rm(userDataDir, { recursive: true, force: true });
+    }
 });

@@ -5,7 +5,7 @@ name: Release
 # Uploading to the browser stores stays manual: see docs/release-checklist.md.
 on:
   push:
-    tags: ['v*.*.*']
+    tags: ["v*.*.*"]
 
 permissions:
   contents: read
