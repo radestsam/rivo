@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Rivo: A Private To-Do List for Your New Tab</title>
+        <meta
+            name="description"
+            content="Rivo replaces your browser's new tab with a short, private to-do list. No account, no cloud, no tracking. In English and Persian."
+        />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#006358" />
+        <link rel="icon" href="icon/32.png" sizes="32x32" />
+        <link rel="apple-touch-icon" href="icon/128.png" />
+        <link rel="alternate" hreflang="en" href="./" />
+        <link rel="alternate" hreflang="fa" href="fa/" />
+        <link
+            rel="preload"
+            href="fonts/estedad/Estedad-wght.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="stylesheet" href="assets/site.css" />
+        <script type="module" src="assets/demo.js"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header wrap">
+            <a class="brand" href="./" aria-label="Rivo home">
+                <img src="icon/128.png" alt="" width="28" height="28" />
+                Rivo
+            </a>
+            <nav class="site-nav" aria-label="Site">
+                <a href="fa/" lang="fa" hreflang="fa">فارسی</a>
+                <a href="https://github.com/radestsam/rivo">GitHub</a>
+            </nav>
+        </header>
+
+        <main id="main">
+            <section class="hero wrap" aria-labelledby="hero-title">
+                <div>
+                    <h1 id="hero-title">A to-do list on every new tab. Nothing else.</h1>
+                    <p class="lede">
+                        Rivo puts a short checklist where your new tab used to be. No account, no
+                        cloud, no tracking. Your tasks never leave your browser.
+                    </p>
+                    <div class="actions">
+                        <a class="button" href="#get">Add Rivo to your browser</a>
+                        <a href="https://github.com/radestsam/rivo">Read the source</a>
+                    </div>
+                </div>
+
+                <div class="demo" data-demo>
+                    <div class="demo-bar" aria-hidden="true">
+                        <div class="demo-dots"><span></span><span></span><span></span></div>
+                        <div class="demo-tab">New Tab</div>
+                    </div>
+                    <div class="demo-body">
+                        <p class="demo-mark" aria-hidden="true">Rivo</p>
+                        <form>
+                            <input
+                                class="demo-input"
+                                type="text"
+                                dir="auto"
+                                placeholder="Add a task"
+                                aria-label="Try it: add a task"
+                                autocomplete="off"
+                            />
+                        </form>
+                        <ul class="demo-list" aria-label="Example tasks">
+                            <li>
+                                <label>
+                                    <input type="checkbox" data-autocheck />
+                                    <span class="text" dir="auto">Find a calmer new tab</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span class="text" dir="auto">Reply to Sara about Friday</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span class="text" dir="auto">بررسی گزارش مالی</span>
+                                </label>
+                            </li>
+                        </ul>
+                        <p
+                            class="demo-count"
+                            aria-live="polite"
+                            data-one="1 task left"
+                            data-many="{n} tasks left"
+                            data-done="All done."
+                        ></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="left-out" aria-labelledby="left-out-title">
+                <div class="wrap">
+                    <h2 id="left-out-title">What we left out</h2>
+                    <p class="section-lede">
+                        Most new tab pages want your attention. Rivo crossed these off before the
+                        first line of code.
+                    </p>
+                    <ul class="crossed">
+                        <li>Accounts</li>
+                        <li>Cloud sync</li>
+                        <li>Analytics</li>
+                        <li>Ads</li>
+                        <li>Feeds</li>
+                        <li>Notifications</li>
+                    </ul>
+                    <p class="after">
+                        What is left is a list that opens instantly, works offline, and stays on
+                        your device.
+                    </p>
+                </div>
+            </section>
+
+            <section class="facts" aria-labelledby="facts-title">
+                <div class="wrap">
+                    <h2 id="facts-title">Small on purpose</h2>
+                    <dl>
+                        <dt>Private by design</dt>
+                        <dd>
+                            Rivo asks for one permission: to store your tasks. It cannot see the
+                            sites you visit, and it makes no network requests.
+                        </dd>
+                        <dt>English and Persian</dt>
+                        <dd>
+                            A full right-to-left layout in Persian. Each task picks its own
+                            direction, so mixed text reads correctly in either language.
+                        </dd>
+                        <dt>Easy to keep</dt>
+                        <dd>
+                            Type a task and press Enter. Click it to edit, tick it when it is done.
+                            A deleted task can come back with Undo.
+                        </dd>
+                        <dt>Your data as a file</dt>
+                        <dd>
+                            Export a backup and import it in another browser. The file is made on
+                            your device and goes nowhere else.
+                        </dd>
+                        <dt>Open source</dt>
+                        <dd>
+                            MIT licensed. Every line is
+                            <a href="https://github.com/radestsam/rivo">on GitHub</a>.
+                        </dd>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="get" id="get" aria-labelledby="get-title">
+                <div class="wrap">
+                    <h2 id="get-title">Add Rivo to your browser</h2>
+                    <p class="section-lede">
+                        Free, with no sign-up. Rivo is on its way to the stores.
+                    </p>
+                    <ul class="stores">
+                        <li>
+                            <span class="store-name">Firefox Add-ons</span>
+                            <span class="store-state">Coming soon</span>
+                        </li>
+                        <li>
+                            <span class="store-name">Chrome Web Store</span>
+                            <span class="store-state">Coming soon</span>
+                        </li>
+                        <li>
+                            <span class="store-name">Microsoft Edge Add-ons</span>
+                            <span class="store-state">Coming soon</span>
+                        </li>
+                        <li>
+                            <span class="store-name">GitHub</span>
+                            <a href="https://github.com/radestsam/rivo/releases"
+                                >Download a release</a
+                            >
+                        </li>
+                    </ul>
+                    <p class="note">
+                        Rivo works in desktop Chrome, Edge and Firefox. Only one extension can
+                        control the new tab, so turn off any other new tab extension first.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer wrap">
+            <span>© 2026 Hesam Rad. MIT License.</span>
+            <nav aria-label="Footer">
+                <a href="https://github.com/radestsam/rivo/blob/main/PRIVACY.md">Privacy</a>
+                <a href="https://github.com/radestsam/rivo">Source</a>
+                <a href="https://github.com/radestsam/rivo/issues">Report a problem</a>
+            </nav>
+        </footer>
+    </body>
+</html>

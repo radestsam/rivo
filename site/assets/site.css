@@ -1,0 +1,545 @@
+/*
+ * Rivo website. Plain CSS, no remote assets: the fonts are the same files the
+ * extension ships. Logical properties only, so the Persian page mirrors itself.
+ */
+
+@font-face {
+    font-family: "Noto Sans";
+    src: url("../fonts/noto-sans/NotoSans-wght-latin.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Estedad";
+    src: url("../fonts/estedad/Estedad-wght.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* ---- Tokens */
+
+:root {
+    --paper: #ffffff;
+    --ink: #12302c;
+    --muted: #56706b;
+    --rule: #dfe9e7;
+    --wash: #f2f8f7;
+    --primary: #00a693;
+    --primary-light: #66c9be;
+    --primary-dark: #006358;
+    --link: var(--primary-dark);
+    --button-bg: var(--primary-dark);
+    --button-ink: #ffffff;
+    --strike: var(--primary);
+
+    --display: "Estedad", "Noto Sans", system-ui, sans-serif;
+    --body: "Noto Sans", "Estedad", system-ui, sans-serif;
+    --measure: 34rem;
+    --page: 70rem;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+    color-scheme: light;
+}
+
+:root:lang(fa) {
+    --body: "Estedad", "Noto Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #0a1715;
+        --ink: #e6f2f0;
+        --muted: #9db5b1;
+        --rule: #1d3330;
+        --wash: #10221f;
+        --link: var(--primary-light);
+        --button-bg: var(--primary-light);
+        --button-ink: #062b26;
+        --strike: var(--primary-light);
+        color-scheme: dark;
+    }
+}
+
+/* ---- Base */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 100%;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: var(--primary-light);
+    color: #062b26;
+}
+
+.skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: -3rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--paper);
+}
+
+.skip-link:focus {
+    inset-block-start: 1rem;
+}
+
+.wrap {
+    inline-size: min(100% - 2 * var(--gutter), var(--page));
+    margin-inline: auto;
+}
+
+/* ---- Header */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand img {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+}
+
+.site-nav {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9375rem;
+}
+
+.site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    color: var(--ink);
+}
+
+/* ---- Hero */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 10vw, 7rem) clamp(4rem, 10vw, 8rem);
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+:lang(fa) .hero h1 {
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+
+.lede {
+    max-inline-size: var(--measure);
+    margin: 1.5rem 0 2.25rem;
+    color: var(--muted);
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    background: var(--button-bg);
+    color: var(--button-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* ---- Demo: a working miniature of the New Tab page */
+
+.demo {
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow:
+        0 1px 0 var(--rule),
+        0 24px 48px -28px rgb(0 99 88 / 0.35);
+    overflow: hidden;
+}
+
+.demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border-block-end: 1px solid var(--rule);
+    background: var(--wash);
+}
+
+.demo-dots {
+    display: flex;
+    gap: 0.375rem;
+}
+
+.demo-dots span {
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
+    background: var(--rule);
+}
+
+.demo-tab {
+    margin-inline-start: 0.5rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 6px 6px 0 0;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.demo-body {
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.demo-mark {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-family: var(--display);
+    font-weight: 700;
+}
+
+.demo-input {
+    inline-size: 100%;
+    margin-block-end: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    unicode-bidi: plaintext;
+}
+
+.demo-input::placeholder {
+    color: var(--muted);
+}
+
+.demo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.demo-list li + li {
+    border-block-start: 1px solid var(--rule);
+}
+
+.demo-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 0.6rem;
+    cursor: pointer;
+}
+
+.demo-list input {
+    flex: none;
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    margin: 0.25rem 0 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.demo-list .text {
+    position: relative;
+    unicode-bidi: plaintext;
+    transition: color 200ms ease;
+}
+
+/* The strike is a drawn line, so crossing off feels like a pen stroke. */
+.demo-list .text::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 52%;
+    block-size: 2px;
+    border-radius: 2px;
+    background: var(--strike);
+    transform: scaleX(0);
+    transform-origin: var(--strike-origin, left);
+    transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[dir="rtl"] .demo-list .text::after {
+    --strike-origin: right;
+}
+
+/* Persian letters sit lower on the line, so the strike sits lower too. */
+:lang(fa) .demo-list .text::after {
+    inset-block-start: 55%;
+}
+
+.demo-list input:checked + .text {
+    color: var(--muted);
+}
+
+.demo-list input:checked + .text::after {
+    transform: scaleX(1);
+}
+
+.demo-count {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* ---- Left out: the crossed-off list */
+
+.left-out {
+    padding-block: clamp(4rem, 10vw, 8rem);
+    border-block-start: 1px solid var(--rule);
+}
+
+.left-out h2,
+.facts h2,
+.get h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+:lang(fa) :is(.left-out, .facts, .get) h2 {
+    letter-spacing: 0;
+}
+
+.section-lede {
+    max-inline-size: var(--measure);
+    margin: 0 0 2.5rem;
+    color: var(--muted);
+}
+
+.crossed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.crossed li {
+    position: relative;
+    color: var(--muted);
+    font-family: var(--display);
+    font-size: clamp(2.25rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    opacity: 0.55;
+}
+
+:lang(fa) .crossed li {
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+
+:lang(fa) .crossed li::after {
+    inset-block-start: 58%;
+}
+
+.crossed li::after {
+    content: "";
+    position: absolute;
+    inset-inline: -0.08em;
+    inset-block-start: 55%;
+    block-size: max(3px, 0.07em);
+    border-radius: 99px;
+    background: var(--strike);
+}
+
+.left-out .after {
+    max-inline-size: var(--measure);
+    margin: 2.5rem 0 0;
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+}
+
+/* ---- Facts */
+
+.facts {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    border-block-start: 1px solid var(--rule);
+}
+
+.facts dl {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) minmax(0, var(--measure));
+    gap: 1.75rem 3rem;
+    margin: 2.5rem 0 0;
+}
+
+.facts dt {
+    font-weight: 600;
+}
+
+.facts dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---- Get */
+
+.get {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    border-block-start: 1px solid var(--rule);
+}
+
+.stores {
+    display: grid;
+    gap: 0;
+    max-inline-size: 40rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stores li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--rule);
+}
+
+.stores li:first-child {
+    border-block-start: 1px solid var(--rule);
+}
+
+.store-name {
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.store-state {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.get .note {
+    max-inline-size: var(--measure);
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+/* ---- Footer */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 2rem 3rem;
+    border-block-start: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.site-footer a {
+    color: var(--muted);
+}
+
+/* ---- Small screens */
+
+@media (max-width: 52rem) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .facts dl {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+
+    .facts dd + dt {
+        margin-block-start: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
