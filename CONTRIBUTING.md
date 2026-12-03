@@ -11,6 +11,7 @@ pnpm yourself, for example `npm install -g pnpm@12`.
 
 ```bash
 pnpm install
+make hooks          # format on commit, run the checks on push
 pnpm dev            # Chrome with Rivo loaded and live reload
 pnpm dev:firefox    # The same in Firefox
 ```
@@ -40,6 +41,9 @@ pnpm dev:firefox    # The same in Firefox
 
 ## Pull requests
 
-Branch from `main`, keep each PR to one change, and make sure
-`bash scripts/ci/lint.sh && bash scripts/ci/test.sh` passes. Update `CHANGELOG.md`
-under **Unreleased** for anything users will notice.
+Branch from `main`, keep each PR to one change, and make sure `make check` passes.
+Update `CHANGELOG.md` under **Unreleased** for anything users will notice.
+
+Commits use [Conventional Commits](https://www.conventionalcommits.org/): a short
+imperative subject, such as `fix: keep the input after a failed save`. No body, and no
+`Co-authored-by` trailer.

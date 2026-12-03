@@ -1,4 +1,4 @@
-# Rivo — Build Plan
+# Rivo Build Plan
 
 **Document status:** Implementation plan  
 **Date:** 2026-12-03  

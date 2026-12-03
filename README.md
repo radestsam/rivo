@@ -55,6 +55,14 @@ Rivo or clear browser data. Export a backup now and then. Details: [PRIVACY.md](
 
 ## Development
 
+Install the git hooks once per clone, then use the Makefile:
+
+```bash
+make hooks     # format on commit, run the checks on push
+make help      # every command
+make check     # what CI runs, except the workflow linters
+```
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Design and decisions:
 [docs/architecture.md](docs/architecture.md), [docs/decisions.md](docs/decisions.md) and
 the full [build plan](docs/BUILD_PLAN.md).
