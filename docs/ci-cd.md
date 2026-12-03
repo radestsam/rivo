@@ -35,11 +35,11 @@ The smoke test also fails if the page makes any request outside the extension.
    under the new version. Merge that to `main`.
 2. Tag the merge commit:
 
-   ```bash
-   git checkout main && git pull
-   git tag -a v0.1.0 -m "v0.1.0"
-   git push origin v0.1.0
-   ```
+    ```bash
+    git checkout main && git pull
+    git tag -a v0.1.0 -m "v0.1.0"
+    git push origin v0.1.0
+    ```
 
 3. Follow [release-checklist.md](release-checklist.md) for the store uploads.
 
