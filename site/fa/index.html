@@ -8,10 +8,15 @@
             name="description"
             content="ریوو افزونه رایگان مرورگر است که در هر صفحه جدید، فهرست کوتاه و خصوصی کارهایتان را نشان می‌دهد. بدون حساب کاربری و بدون ردیابی. برای کروم، اج و فایرفاکس."
         />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="author" content="Hesam Rad" />
+        <meta name="application-name" content="ریوو" />
         <meta name="color-scheme" content="light dark" />
         <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
-        <link rel="icon" href="../icon/32.png" sizes="32x32" />
+        <link rel="icon" href="../icon/16.png" sizes="16x16" type="image/png" />
+        <link rel="icon" href="../icon/32.png" sizes="32x32" type="image/png" />
+        <link rel="icon" href="../icon/48.png" sizes="48x48" type="image/png" />
         <link rel="apple-touch-icon" href="../icon/128.png" />
         <link rel="canonical" href="https://radestsam.github.io/rivo/fa/" />
         <link rel="alternate" hreflang="en" href="https://radestsam.github.io/rivo/" />
@@ -26,12 +31,20 @@
         />
         <meta property="og:url" content="https://radestsam.github.io/rivo/fa/" />
         <meta property="og:image" content="https://radestsam.github.io/rivo/assets/og-fa.png" />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="ریوو: فهرست کارها در هر صفحه جدید" />
         <meta property="og:locale" content="fa_IR" />
         <meta property="og:locale:alternate" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="ریوو: فهرست کارهای خصوصی در صفحه جدید" />
+        <meta
+            name="twitter:description"
+            content="فهرست کوتاه کارهایتان در هر صفحه جدید. بدون حساب کاربری، بدون فضای ابری، بدون ردیابی. رایگان برای کروم، اج و فایرفاکس."
+        />
+        <meta name="twitter:image" content="https://radestsam.github.io/rivo/assets/og-fa.png" />
+        <meta name="twitter:image:alt" content="ریوو: فهرست کارها در هر صفحه جدید" />
         <link
             rel="preload"
             href="../fonts/estedad/Estedad-wght.woff2"
@@ -44,20 +57,77 @@
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                "name": "ریوو",
-                "alternateName": "Rivo",
-                "description": "افزونه مرورگر که در هر صفحه جدید، فهرست کوتاه و خصوصی کارهایتان را نشان می‌دهد. بدون حساب کاربری، بدون فضای ابری، بدون ردیابی.",
-                "url": "https://radestsam.github.io/rivo/fa/",
-                "image": "https://radestsam.github.io/rivo/icon/128.png",
-                "applicationCategory": "BrowserApplication",
-                "operatingSystem": "Chrome, Microsoft Edge, Firefox",
-                "inLanguage": "fa",
-                "isAccessibleForFree": true,
-                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-                "license": "https://opensource.org/licenses/MIT",
-                "codeRepository": "https://github.com/radestsam/rivo",
-                "author": { "@type": "Person", "name": "Hesam Rad", "url": "https://hesamrad.com" }
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://radestsam.github.io/rivo/#website",
+                        "url": "https://radestsam.github.io/rivo/",
+                        "name": "Rivo",
+                        "alternateName": "ریوو",
+                        "inLanguage": ["en", "fa"],
+                        "publisher": {
+                            "@id": "https://radestsam.github.io/rivo/#author"
+                        }
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://radestsam.github.io/rivo/fa/#webpage",
+                        "url": "https://radestsam.github.io/rivo/fa/",
+                        "name": "ریوو: افزونه فهرست کارها برای صفحه جدید مرورگر",
+                        "description": "ریوو افزونه رایگان مرورگر است که در هر صفحه جدید، فهرست کوتاه و خصوصی کارهایتان را نشان می‌دهد. بدون حساب کاربری و بدون ردیابی. برای کروم، اج و فایرفاکس.",
+                        "inLanguage": "fa",
+                        "isPartOf": {
+                            "@id": "https://radestsam.github.io/rivo/#website"
+                        },
+                        "about": {
+                            "@id": "https://radestsam.github.io/rivo/#app"
+                        },
+                        "primaryImageOfPage": "https://radestsam.github.io/rivo/assets/og-fa.png"
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://radestsam.github.io/rivo/#app",
+                        "name": "ریوو",
+                        "alternateName": "Rivo",
+                        "description": "ریوو افزونه رایگان مرورگر است که در هر صفحه جدید، فهرست کوتاه و خصوصی کارهایتان را نشان می‌دهد. بدون حساب کاربری و بدون ردیابی. برای کروم، اج و فایرفاکس.",
+                        "url": "https://radestsam.github.io/rivo/fa/",
+                        "applicationCategory": "BrowserApplication",
+                        "applicationSubCategory": "To-do list",
+                        "operatingSystem": "Chrome, Microsoft Edge, Firefox 140 or later",
+                        "softwareVersion": "__RIVO_VERSION__",
+                        "downloadUrl": "https://github.com/radestsam/rivo/releases",
+                        "screenshot": "https://radestsam.github.io/rivo/assets/og-fa.png",
+                        "image": "https://radestsam.github.io/rivo/icon/128.png",
+                        "featureList": [
+                            "فهرست کارها در هر صفحه جدید",
+                            "کار بدون اینترنت",
+                            "بدون حساب کاربری، همگام‌سازی ابری و آمارگیری",
+                            "فارسی و انگلیسی با چیدمان راست‌به‌چپ",
+                            "پوستهٔ روشن و تیره",
+                            "خروجی گرفتن و وارد کردن فایل پشتیبان",
+                            "بازگردانی کار پاک‌شده"
+                        ],
+                        "inLanguage": ["en", "fa"],
+                        "isAccessibleForFree": true,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "USD"
+                        },
+                        "license": "https://opensource.org/licenses/MIT",
+                        "sameAs": ["https://github.com/radestsam/rivo"],
+                        "author": {
+                            "@id": "https://radestsam.github.io/rivo/#author"
+                        }
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://radestsam.github.io/rivo/#author",
+                        "name": "Hesam Rad",
+                        "url": "https://hesamrad.com",
+                        "sameAs": ["https://github.com/radestsam"]
+                    }
+                ]
             }
         </script>
     </head>
