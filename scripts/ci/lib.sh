@@ -26,8 +26,9 @@ export ACTIONLINT_IMAGE='rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0
 export ZIZMOR_IMAGE='ghcr.io/zizmorcore/zizmor@sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9'
 
 # The shell scripts that the linters check. A glob that matches nothing
-# expands to nothing.
+# expands to nothing. lint.sh reads the list.
 shopt -s nullglob
+# shellcheck disable=SC2034 # used by the scripts that source this file
 SHELL_FILES=(
     .githooks/pre-commit
     .githooks/pre-push
