@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# actionlint and zizmor on .github/, installed into a throwaway virtualenv.
-source "$(dirname "$0")/lib.sh"
+# ==============================================================
+# actionlint and zizmor on .github/, for a local run
+#
+#   scripts/ci/lint-workflows.sh
+#
+# The workflow runs the same images in its own steps. Needs Docker.
+# ==============================================================
+# shellcheck source=scripts/ci/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-venv="$(mktemp -d)"
-trap 'rm -rf "$venv"' EXIT
-python3 -m venv "$venv"
-"$venv/bin/pip" install --quiet --disable-pip-version-check \
-  "zizmor==${ZIZMOR_VERSION}" "actionlint-py==${ACTIONLINT_PY_VERSION}"
+group "Lint the workflows"
+docker run --rm -v "$PWD:/repo" -w /repo "$ACTIONLINT_IMAGE" -color=false
+endgroup
 
-step "actionlint"
-"$venv/bin/actionlint"
-
-step "zizmor"
-"$venv/bin/zizmor" --offline .github/
+group "Audit the workflows for security faults"
+docker run --rm -v "$PWD:/repo" -w /repo "$ZIZMOR_IMAGE" --offline --no-progress --format plain .github
+endgroup
