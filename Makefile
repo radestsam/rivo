@@ -1,6 +1,6 @@
 # The commands people run. `make help` lists them.
 
-.PHONY: help hooks install dev dev-firefox build test e2e lint lint-workflows check icons site site-serve
+.PHONY: help hooks install dev dev-firefox build test e2e lint lint-workflows check icons site site-serve og
 
 help:
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 18
@@ -44,3 +44,6 @@ site: ## Build the website into _site
 
 site-serve: site ## Build the website and serve it at http://localhost:8000
 	python3 -m http.server 8000 -d _site
+
+og: ## Render the website social card images
+	node scripts/render-og.mjs

@@ -3,17 +3,34 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Rivo: A Private To-Do List for Your New Tab</title>
+        <title>Rivo: A Private To-Do List Extension for Your New Tab</title>
         <meta
             name="description"
-            content="Rivo replaces your browser's new tab with a short, private to-do list. No account, no cloud, no tracking. In English and Persian."
+            content="Rivo is a free browser extension that turns your new tab into a short, private to-do list. No account, no cloud, no tracking. For Chrome, Edge and Firefox."
         />
         <meta name="color-scheme" content="light dark" />
         <meta name="theme-color" content="#006358" />
         <link rel="icon" href="icon/32.png" sizes="32x32" />
         <link rel="apple-touch-icon" href="icon/128.png" />
-        <link rel="alternate" hreflang="en" href="./" />
-        <link rel="alternate" hreflang="fa" href="fa/" />
+        <link rel="canonical" href="https://radestsam.github.io/rivo/" />
+        <link rel="alternate" hreflang="en" href="https://radestsam.github.io/rivo/" />
+        <link rel="alternate" hreflang="fa" href="https://radestsam.github.io/rivo/fa/" />
+        <link rel="alternate" hreflang="x-default" href="https://radestsam.github.io/rivo/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Rivo" />
+        <meta property="og:title" content="Rivo: A Private To-Do List for Your New Tab" />
+        <meta
+            property="og:description"
+            content="A short to-do list on every new tab. No account, no cloud, no tracking. Free for Chrome, Edge and Firefox."
+        />
+        <meta property="og:url" content="https://radestsam.github.io/rivo/" />
+        <meta property="og:image" content="https://radestsam.github.io/rivo/assets/og-en.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Rivo: a to-do list on every new tab" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale:alternate" content="fa_IR" />
+        <meta name="twitter:card" content="summary_large_image" />
         <link
             rel="preload"
             href="fonts/estedad/Estedad-wght.woff2"
@@ -23,6 +40,25 @@
         />
         <link rel="stylesheet" href="assets/site.css" />
         <script type="module" src="assets/demo.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Rivo",
+                "alternateName": "ریوو",
+                "description": "A browser extension that replaces the new tab page with a short, private to-do list. No account, no cloud, no tracking.",
+                "url": "https://radestsam.github.io/rivo/",
+                "image": "https://radestsam.github.io/rivo/icon/128.png",
+                "applicationCategory": "BrowserApplication",
+                "operatingSystem": "Chrome, Microsoft Edge, Firefox",
+                "inLanguage": ["en", "fa"],
+                "isAccessibleForFree": true,
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "license": "https://opensource.org/licenses/MIT",
+                "codeRepository": "https://github.com/radestsam/rivo",
+                "author": { "@type": "Person", "name": "Hesam Rad" }
+            }
+        </script>
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -43,8 +79,9 @@
                 <div>
                     <h1 id="hero-title">A to-do list on every new tab. Nothing else.</h1>
                     <p class="lede">
-                        Rivo puts a short checklist where your new tab used to be. No account, no
-                        cloud, no tracking. Your tasks never leave your browser.
+                        Rivo is a free browser extension that puts a short to-do list where your new
+                        tab used to be. No account, no cloud, no tracking. Your tasks never leave
+                        your browser.
                     </p>
                     <div class="actions">
                         <a class="button" href="#get">Add Rivo to your browser</a>
@@ -85,7 +122,7 @@
                             <li>
                                 <label>
                                     <input type="checkbox" />
-                                    <span class="text" dir="auto">بررسی گزارش مالی</span>
+                                    <span class="text" dir="auto" lang="fa">خرید نان و پنیر</span>
                                 </label>
                             </li>
                         </ul>
@@ -152,6 +189,32 @@
                             <a href="https://github.com/radestsam/rivo">on GitHub</a>.
                         </dd>
                     </dl>
+                </div>
+            </section>
+
+            <section class="faq" aria-labelledby="faq-title">
+                <div class="wrap">
+                    <h2 id="faq-title">Questions</h2>
+                    <h3>Where are my tasks stored?</h3>
+                    <p>
+                        In your browser's extension storage, on this device only. Rivo has no
+                        server. If you remove the extension, the browser deletes your tasks with it,
+                        so export a backup first.
+                    </p>
+                    <h3>Does Rivo sync between devices?</h3>
+                    <p>
+                        No. To move your list, open Settings, choose Export data, and import the
+                        file in the other browser.
+                    </p>
+                    <h3>Is Rivo free?</h3>
+                    <p>Yes. There are no ads, no paid plan and no sign-up.</p>
+                    <h3>Which browsers does Rivo support?</h3>
+                    <p>Desktop Chrome, Microsoft Edge, and Firefox 140 or later.</p>
+                    <h3>How do I switch Rivo to Persian?</h3>
+                    <p>
+                        Open Settings on the new tab and choose فارسی under Language. The whole page
+                        turns right-to-left.
+                    </p>
                 </div>
             </section>
 
