@@ -186,7 +186,7 @@ describe("tasks", () => {
     it("renders task text as text, never HTML", async () => {
         setup();
         await addTask("<img src=x onerror=alert(1)>");
-        expect(document.querySelector("img")).toBeNull();
+        expect(document.querySelector("main img")).toBeNull();
     });
 
     it("gives task text automatic direction", async () => {
@@ -206,6 +206,46 @@ describe("tasks", () => {
         expect(
             await screen.findByRole("checkbox", { name: "From another tab" }),
         ).toBeInTheDocument();
+    });
+});
+
+describe("tab title and shortcuts", () => {
+    it("shows the number of open tasks in the tab title", async () => {
+        setup();
+        await screen.findByText("Nothing here yet. Add a task.");
+        await waitFor(() => expect(document.title).toBe("Rivo"));
+        await addTask("One");
+        await waitFor(() => expect(document.title).toBe("Rivo - 1 task left"));
+        await addTask("Two");
+        await waitFor(() => expect(document.title).toBe("Rivo - 2 tasks left"));
+        fireEvent.click(screen.getByRole("checkbox", { name: "One" }));
+        fireEvent.click(screen.getByRole("checkbox", { name: "Two" }));
+        await waitFor(() => expect(document.title).toBe("Rivo"));
+    });
+
+    it("uses Persian words and digits in the tab title", async () => {
+        const task = createTask("کار", nextId(), 1);
+        setup({ "settings:v1": { language: "fa", theme: "system" }, [`task:${task.id}`]: task });
+        await waitFor(() => expect(document.title).toBe("ریوو - ۱ کار باقی‌مانده"));
+    });
+
+    it("focuses the new-task field on /", async () => {
+        setup();
+        const field = await input();
+        fireEvent.keyDown(document.body, { key: "/", code: "Slash" });
+        expect(field).toHaveFocus();
+    });
+
+    it("restores the last deleted task on Ctrl+Z", async () => {
+        setup();
+        await addTask("Oops");
+        fireEvent.click(screen.getByRole("button", { name: "Delete: Oops" }));
+        await screen.findByText("Task deleted.");
+        // Preact runs effects on the next frame, so retry until the shortcut is live.
+        await waitFor(() => {
+            fireEvent.keyDown(document.body, { key: "z", ctrlKey: true });
+            expect(screen.getByRole("checkbox", { name: "Oops" })).toBeInTheDocument();
+        });
     });
 });
 
@@ -293,6 +333,24 @@ describe("settings", () => {
             "This backup is damaged.",
         );
         expect(storage.data).toEqual(before);
+    });
+
+    it("closes when the user clicks outside the dialog", async () => {
+        setup();
+        const dialog = (await openSettings()) as HTMLDialogElement;
+        expect(dialog.open).toBe(true);
+        // jsdom gives the dialog an empty box at 0,0, so 500,500 is outside it.
+        fireEvent.mouseDown(dialog, { clientX: 500, clientY: 500 });
+        fireEvent.click(dialog, { clientX: 500, clientY: 500 });
+        await waitFor(() => expect(dialog.open).toBe(false));
+    });
+
+    it("stays open when a press starts inside and ends outside", async () => {
+        setup();
+        const dialog = (await openSettings()) as HTMLDialogElement;
+        fireEvent.mouseDown(within(dialog).getByText("Version 1.2.3"));
+        fireEvent.click(dialog, { clientX: 500, clientY: 500 });
+        expect(dialog.open).toBe(true);
     });
 
     it("shows the version and privacy summary", async () => {

@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { useI18n } from "../app/i18n-context";
+import { TASK_INPUT_ID } from "../app/use-app-controller";
 import { MAX_TASK_LENGTH, textLength } from "../domain/task";
 
 interface Props {
@@ -25,6 +26,7 @@ export function TaskInput({ onAdd }: Props) {
     return (
         <form class="task-form" onSubmit={submit}>
             <input
+                id={TASK_INPUT_ID}
                 class="task-input"
                 type="text"
                 // Empty: follow the page, so the placeholder sits on the right in Persian.
@@ -32,11 +34,15 @@ export function TaskInput({ onAdd }: Props) {
                 aria-label={t.newTaskLabel}
                 placeholder={t.newTaskPlaceholder}
                 autocomplete="off"
+                aria-keyshortcuts="/"
                 value={value}
                 aria-invalid={tooLong}
                 aria-describedby={tooLong ? "task-input-error" : undefined}
                 onInput={(e) => setValue(e.currentTarget.value)}
             />
+            <kbd class="shortcut-hint" aria-hidden="true">
+                /
+            </kbd>
             {tooLong && (
                 <p id="task-input-error" class="field-error" role="alert">
                     {t.tooLong(n(MAX_TASK_LENGTH))}

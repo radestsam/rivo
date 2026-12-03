@@ -40,6 +40,9 @@ export function SettingsDialog({
     const dialog = useRef<HTMLDialogElement>(null);
     const fileInput = useRef<HTMLInputElement>(null);
     const [importState, setImportState] = useState<ImportState>({ step: "idle" });
+    // Set when a press starts on the backdrop, so a text selection that starts
+    // inside the dialog and ends outside it does not close the dialog.
+    const pressOnBackdrop = useRef(false);
 
     useEffect(() => {
         const el = dialog.current;
@@ -88,7 +91,19 @@ export function SettingsDialog({
     };
 
     return (
-        <dialog ref={dialog} class="settings" aria-labelledby="settings-title" onClose={onClose}>
+        <dialog
+            ref={dialog}
+            class="settings"
+            aria-labelledby="settings-title"
+            onClose={onClose}
+            onMouseDown={(e) => {
+                pressOnBackdrop.current = isOnBackdrop(e, dialog.current);
+            }}
+            onClick={(e) => {
+                if (pressOnBackdrop.current && isOnBackdrop(e, dialog.current)) onClose();
+                pressOnBackdrop.current = false;
+            }}
+        >
             <header class="settings-header">
                 <h2 id="settings-title">{t.settings}</h2>
                 <button
@@ -111,34 +126,38 @@ export function SettingsDialog({
 
             <fieldset class="segmented">
                 <legend>{t.language}</legend>
-                {LANGUAGES.map((language) => (
-                    <label key={language} lang={language} dir="auto">
-                        <input
-                            type="radio"
-                            name="language"
-                            value={language}
-                            checked={settings.language === language}
-                            onChange={() => onChange({ language })}
-                        />
-                        <span>{LANGUAGE_NAMES[language]}</span>
-                    </label>
-                ))}
+                <div class="segmented-track">
+                    {LANGUAGES.map((language) => (
+                        <label key={language} lang={language} dir="auto">
+                            <input
+                                type="radio"
+                                name="language"
+                                value={language}
+                                checked={settings.language === language}
+                                onChange={() => onChange({ language })}
+                            />
+                            <span>{LANGUAGE_NAMES[language]}</span>
+                        </label>
+                    ))}
+                </div>
             </fieldset>
 
             <fieldset class="segmented">
                 <legend>{t.theme}</legend>
-                {THEMES.map((theme) => (
-                    <label key={theme}>
-                        <input
-                            type="radio"
-                            name="theme"
-                            value={theme}
-                            checked={settings.theme === theme}
-                            onChange={() => onChange({ theme })}
-                        />
-                        <span>{themeLabels[theme]}</span>
-                    </label>
-                ))}
+                <div class="segmented-track">
+                    {THEMES.map((theme) => (
+                        <label key={theme}>
+                            <input
+                                type="radio"
+                                name="theme"
+                                value={theme}
+                                checked={settings.theme === theme}
+                                onChange={() => onChange({ theme })}
+                            />
+                            <span>{themeLabels[theme]}</span>
+                        </label>
+                    ))}
+                </div>
             </fieldset>
 
             <section class="settings-section" aria-labelledby="backup-heading">
@@ -213,5 +232,21 @@ export function SettingsDialog({
 
             <p class="version">{t.version(version)}</p>
         </dialog>
+    );
+}
+
+/**
+ * True when a pointer event is on the backdrop. The backdrop belongs to the
+ * dialog element, so the event target is the dialog and the point is outside
+ * its box.
+ */
+function isOnBackdrop(event: MouseEvent, dialog: HTMLDialogElement | null): boolean {
+    if (!dialog || event.target !== dialog) return false;
+    const box = dialog.getBoundingClientRect();
+    return (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
     );
 }

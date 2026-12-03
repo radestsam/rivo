@@ -26,6 +26,7 @@ export type FocusRequest = { id: string; seq: number } | null;
 
 export const checkboxId = (taskId: string) => `check-${taskId}`;
 export const textId = (taskId: string) => `text-${taskId}`;
+export const TASK_INPUT_ID = "task-input";
 export const UNDO_BUTTON_ID = "undo-button";
 
 function replaceTask(tasks: Task[], task: Task): Task[] {
