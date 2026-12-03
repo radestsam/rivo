@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
-# Unit and component tests (Vitest, jsdom).
-source "$(dirname "$0")/lib.sh"
+# ==============================================================
+# Unit and component tests
+#
+#   scripts/ci/test.sh
+#
+# Vitest with jsdom. No browser needed.
+# ==============================================================
+# shellcheck source=scripts/ci/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-step "Vitest"
-pnpm run test
+group "Run the unit and component tests"
+pnpm exec vitest run
+endgroup

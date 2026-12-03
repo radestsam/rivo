@@ -1,12 +1,23 @@
 #!/usr/bin/env bash
-# Production builds for Chrome/Edge and Firefox, then the manifest check.
-source "$(dirname "$0")/lib.sh"
+# ==============================================================
+# Production builds and the manifest check
+#
+#   scripts/ci/build.sh
+#
+# Builds .output/chrome-mv3 (Chrome and Edge) and .output/firefox-mv3, then
+# checks that each manifest asks for `storage` only.
+# ==============================================================
+# shellcheck source=scripts/ci/lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-step "Build chrome-mv3"
-pnpm run build
+group "Build for Chrome and Edge"
+pnpm exec wxt build
+endgroup
 
-step "Build firefox-mv3"
-pnpm run build:firefox
+group "Build for Firefox"
+pnpm exec wxt build -b firefox
+endgroup
 
-step "Check manifests"
+group "Check the manifests"
 node scripts/check-manifest.mjs .output/chrome-mv3 .output/firefox-mv3
+endgroup
