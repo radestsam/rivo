@@ -7,6 +7,7 @@ help:
 
 hooks: ## Use the hooks in .githooks (once per clone)
 	git config core.hooksPath .githooks
+	git config blame.ignoreRevsFile .git-blame-ignore-revs
 	@echo "Hooks installed from .githooks. Undo with: git config --unset core.hooksPath"
 
 install: ## Install the locked dependencies

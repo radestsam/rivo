@@ -55,9 +55,34 @@ Rivo or clear browser data. Export a backup now and then. Details: [PRIVACY.md](
 
 ## Development
 
+Install the git hooks once per clone, then use the Makefile:
+
+```bash
+make hooks     # format on commit, run the checks on push
+make help      # every command
+make check     # what CI runs, except the workflow linters
+```
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Design and decisions:
 [docs/architecture.md](docs/architecture.md), [docs/decisions.md](docs/decisions.md) and
 the full [build plan](docs/BUILD_PLAN.md).
+
+## Deviations From the Starter Kit
+
+Rivo follows [radestsam/ai-starter-kit](https://github.com/radestsam/ai-starter-kit). The kit is written for a Laravel web service with a server. Rivo is a browser extension with no server, so these parts differ:
+
+| Kit rule                                               | Rivo                                                      | Reason                                                                                                                 |
+| ------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Laravel and Docker stack (`docs/stack-policy.md`)      | WXT, Preact and TypeScript                                | A browser extension runs in the browser. There is no server or image to build.                                         |
+| `docs/infrastructure.md`, `docs/offline-operations.md` | Not present                                               | No infrastructure, deploy, mirrors, or outage path exist. Rivo works offline by design.                                |
+| `.env.example`, `.env.deploy.example`, `.dockerignore` | Not present                                               | Rivo reads no settings or secrets and builds no image.                                                                 |
+| Deploy workflow, deploy gate, rollback                 | Release workflow attaches zips to a GitHub Release        | Users install the extension; nothing is deployed. Store uploads are manual.                                            |
+| hadolint, Trivy, ruff, MySQL migration checks          | Not run                                                   | No Dockerfiles, Compose files, Python, or database.                                                                    |
+| Prettier runs in a pinned Node image in CI             | Prettier runs from `node_modules` with Node from `.nvmrc` | CI already installs Node 26 and the locked dependencies for the build, so the version still comes from the lockfile.   |
+| Package manager Yarn                                   | pnpm                                                      | Chosen in the build plan; pinned by `packageManager` in `package.json`.                                                |
+| `INDEX.md` and the **Index** line in each doc header   | Not present                                               | Rivo has six docs. `CLAUDE.md` points to them.                                                                         |
+| zizmor runs with every rule                            | `self-repository` is off in `.github/zizmor.yml`          | It asks for the `$/` local-action syntax, which actionlint 1.7.12 rejects. Turn it back on when actionlint accepts it. |
+| TypeScript at its latest version                       | Pinned to 6.0                                             | typescript-eslint supports TypeScript below 6.1 only.                                                                  |
 
 ## License
 

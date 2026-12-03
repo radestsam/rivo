@@ -9,3 +9,5 @@ test-results/
 pnpm-lock.yaml
 # The build plan is kept as the maintainer wrote it.
 docs/BUILD_PLAN.md
+# Word for word from templates/CLAUDE.md of the ai-starter-kit.
+CLAUDE.md

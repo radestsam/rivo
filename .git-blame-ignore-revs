@@ -1,0 +1,5 @@
+# Commits that only reformat code. `git blame` skips them when Git reads this file:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: format the code with Prettier and shfmt
+a0f32ec546d8094db1f64956586735944e4a8bab
