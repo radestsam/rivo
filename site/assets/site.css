@@ -19,20 +19,19 @@
 
 /* ---- Tokens
  *
- * The palette keeps contrast at about 12:1 for body text instead of 16:1 or
- * more. The page is a soft tinted paper, not pure white, and dark mode uses a
- * deep green-grey, not black. This gives less glare and less eye strain, and
+ * Neutral greys. Body text sits at about 13:1, not 16:1 or more. The page is a
+ * soft grey, not pure white, and dark mode uses a deep grey, not black. This gives less glare and less eye strain, and
  * all text stays above WCAG AA.
  */
 
 :root {
-    --paper: #f4f7f6;
-    --surface: #fbfcfc;
-    --ink: #1f3632;
-    --muted: #566d69;
-    --rule: #e1e9e7;
-    --wash: #eef3f2;
-    --check-border: #a9bab6;
+    --paper: #f5f5f5;
+    --surface: #fbfbfb;
+    --ink: #2a2a2a;
+    --muted: #5e5e5e;
+    --rule: #e4e4e4;
+    --wash: #efefef;
+    --check-border: #b0b0b0;
     --primary: #00a693;
     --primary-light: #66c9be;
     --primary-dark: #006358;
@@ -41,10 +40,10 @@
     --button-ink: #ffffff;
     --strike: var(--primary);
     --shadow-card:
-        0 1px 2px rgb(16 40 36 / 0.04), 0 8px 24px -10px rgb(16 40 36 / 0.1),
-        0 36px 72px -36px rgb(0 99 88 / 0.22);
+        0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -10px rgb(0 0 0 / 0.1),
+        0 36px 72px -36px rgb(0 0 0 / 0.14);
     --highlight: inset 0 1px 0 rgb(255 255 255 / 0.14);
-    --button-shadow: 0 1px 2px rgb(16 40 36 / 0.12), 0 6px 16px -8px rgb(0 99 88 / 0.5);
+    --button-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 6px 16px -8px rgb(0 99 88 / 0.5);
 
     /* G2 corners: with corner-shape support, every rounded box is a squircle.
      * A squircle reads smaller than a circular arc of the same radius, so the
@@ -68,13 +67,13 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --paper: #121e1c;
-        --surface: #172623;
-        --ink: #d5e2df;
-        --muted: #93a8a4;
-        --rule: #243532;
-        --wash: #1a2a27;
-        --check-border: #4f6763;
+        --paper: #161616;
+        --surface: #1d1d1d;
+        --ink: #dcdcdc;
+        --muted: #9b9b9b;
+        --rule: #2c2c2c;
+        --wash: #212121;
+        --check-border: #575757;
         --link: var(--primary-light);
         --button-bg: var(--primary-light);
         --button-ink: #0d2a25;
@@ -310,7 +309,7 @@ a:hover {
     padding: 0.2rem 0.75rem;
     border-radius: var(--r-sm);
     background: var(--surface);
-    box-shadow: 0 1px 2px rgb(16 40 36 / 0.06);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
     color: var(--muted);
     font-size: 0.8125rem;
 }
