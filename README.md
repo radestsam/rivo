@@ -67,7 +67,8 @@ make check     # what CI runs, except the workflow linters
 
 The website is plain HTML and CSS in `site/`, in English (`site/index.html`) and Persian
 (`site/fa/index.html`). `make site-serve` builds it with the bundled fonts and serves it
-locally. A push to `main` that changes the site publishes it to GitHub Pages.
+locally. `make og` renders the social card images again after a change to their text. A push to
+`main` that changes the site publishes it to GitHub Pages.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Design and decisions:
 [docs/architecture.md](docs/architecture.md), [docs/decisions.md](docs/decisions.md) and
