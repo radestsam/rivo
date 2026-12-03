@@ -9,18 +9,21 @@ These decisions were settled with the maintainer on 2026-12-03. Where they diffe
 
 ## Product
 
-| Topic        | Decision                                                                                                                            |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Name         | Rivo. The wordmark is "Rivo" in English and "ریوو" in Persian. The extension name is localized through `_locales`.                  |
-| Languages    | English and فارسی only. **English is the default.** There is no Automatic mode, so the browser language is never read.              |
-| Theme        | System (default), Light, Dark.                                                                                                      |
-| Visual style | Monochrome with one muted teal accent (`#2f7a74` light, `#6fbdb5` dark). No background image.                                       |
-| Fonts        | Estedad (Persian) and Noto Sans (Latin), bundled as variable WOFF2. The font that matches the UI language comes first in the stack. |
-| Icon         | Placeholder: white capital "R" in a teal rounded square (`assets/icon.svg`). Replaceable.                                           |
-| Edit on blur | Leaving the edit field saves valid text. Empty or too-long text keeps the original. Escape always cancels.                          |
-| Undo         | 5 seconds after a delete. Pauses while hovered or focused. Only the latest delete.                                                  |
-| Counts       | The Persian UI shows Persian digits in counts. Task text is never converted.                                                        |
-| Backup       | `"format": "rivo-backup"`, `schemaVersion: 1`, file `rivo-backup-YYYY-MM-DD.json`. Import replaces all data after confirmation.     |
+| Topic        | Decision                                                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name         | Rivo. The wordmark is "Rivo" in English and "ریوو" in Persian. The extension name is localized through `_locales`.                                                                                |
+| Languages    | English and فارسی only. **English is the default.** There is no Automatic mode, so the browser language is never read.                                                                            |
+| Theme        | System (default), Light, Dark.                                                                                                                                                                    |
+| Visual style | Neutral greys with one teal family: `#00a693`, light `#66c9be`, dark `#006358`. The extension and the website share the palette. Squircle (G2) corners where the browser supports `corner-shape`. |
+| Fonts        | Estedad (Persian) and Noto Sans (Latin), bundled as variable WOFF2. The font that matches the UI language comes first in the stack.                                                               |
+| Icon         | White capital "R" in a teal (`#00a693`) squircle (`assets/icon.svg`).                                                                                                                             |
+| Edit on blur | Leaving the edit field saves valid text. Empty or too-long text keeps the original. Escape always cancels.                                                                                        |
+| Undo         | 5 seconds after a delete. Pauses while hovered or focused. Only the latest delete.                                                                                                                |
+| Tab title    | "Rivo - 2 tasks left" while tasks are open; only "Rivo" when none are. Persian uses Persian words and digits.                                                                                     |
+| Shortcuts    | `/` focuses the new-task field. Ctrl+Z or Cmd+Z restores the last deleted task while Undo shows. Neither acts while the user types.                                                               |
+| Task align   | Task text keeps its own direction (`dir="auto"`) but lines up on the page side, next to its checkbox.                                                                                             |
+| Counts       | The Persian UI shows Persian digits in counts. Task text is never converted.                                                                                                                      |
+| Backup       | `"format": "rivo-backup"`, `schemaVersion: 1`, file `rivo-backup-YYYY-MM-DD.json`. Import replaces all data after confirmation.                                                                   |
 
 ## Technology
 
