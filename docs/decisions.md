@@ -24,17 +24,18 @@ These decisions were settled with the maintainer on 2026-12-03. Where they diffe
 
 ## Technology
 
-| Topic       | Decision                                                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Stack       | WXT, Preact, TypeScript, plain CSS, pnpm.                                                                                      |
-| Manifest    | MV3 for Chrome and Firefox. Permissions: `storage` only.                                                                       |
-| Firefox     | Gecko ID `rivo@radestsam.github.io`, minimum version 140, `data_collection_permissions: none`.                                 |
-| Node / pnpm | Node 26 (`.nvmrc`), pnpm pinned by `packageManager`.                                                                           |
-| TypeScript  | 6.0, because typescript-eslint does not support 7 yet.                                                                         |
-| Tests       | Vitest + Testing Library for units and components; one Playwright smoke test in Chromium. Firefox and Edge are tested by hand. |
-| CI          | Thin workflows that call `scripts/ci/`. See [ci-cd.md](ci-cd.md).                                                              |
-| Release     | A `vX.Y.Z` tag on `main` builds zips and creates a GitHub Release. Store uploads stay manual.                                  |
-| License     | MIT, © 2026 Hesam Rad.                                                                                                         |
+| Topic       | Decision                                                                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stack       | WXT, Preact, TypeScript, plain CSS, pnpm.                                                                                                                           |
+| Manifest    | MV3 for Chrome and Firefox. Permissions: `storage` only.                                                                                                            |
+| Firefox     | Gecko ID `rivo@radestsam.github.io`, minimum version 140, `data_collection_permissions: none`.                                                                      |
+| Node / pnpm | Node 26 (`.nvmrc`), pnpm pinned by `packageManager`.                                                                                                                |
+| TypeScript  | 6.0, because typescript-eslint does not support 7 yet.                                                                                                              |
+| Tests       | Vitest + Testing Library for units and components; one Playwright smoke test in Chromium. Firefox and Edge are tested by hand.                                      |
+| CI          | Thin workflows that call `scripts/ci/`. See [ci-cd.md](ci-cd.md).                                                                                                   |
+| Release     | A `vX.Y.Z` tag on `main` builds zips and creates a GitHub Release. Store uploads stay manual.                                                                       |
+| Stores      | Firefox Add-ons and Edge Add-ons first. The Chrome Web Store is deferred until the maintainer pays its developer fee. The Chrome build stays, because Edge uses it. |
+| License     | MIT, © 2026 Hesam Rad.                                                                                                                                              |
 
 ## Process
 

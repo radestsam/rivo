@@ -36,6 +36,20 @@ pnpm build:firefox    # Firefox: .output/firefox-mv3
 
 Release zips are attached to each [GitHub Release](https://github.com/radestsam/rivo/releases).
 
+### Chrome Without the Store
+
+Rivo is not in the Chrome Web Store yet. To use it in Chrome:
+
+1. Download `rivo-<version>-chrome.zip` from the latest
+   [GitHub Release](https://github.com/radestsam/rivo/releases) and unzip it.
+2. Move the folder to a place where it can stay. Chrome loads Rivo from this folder.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Choose **Load unpacked** and select the folder.
+
+Chrome does not update a Rivo that you load this way. To update, replace the folder
+contents with a newer release and choose the reload button on the Rivo card. If you
+move or delete the folder, Chrome removes Rivo and its tasks. Export a backup first.
+
 ## Supported browsers
 
 | Browser                | Status                                                                      |
