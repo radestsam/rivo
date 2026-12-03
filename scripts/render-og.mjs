@@ -31,7 +31,7 @@ const page = (lang, card) => `<!doctype html>
 <html lang="${lang}" dir="${card.dir}"><head><meta charset="utf-8"><style>
 @font-face { font-family: Estedad; src: url("${font("estedad/Estedad-wght.woff2")}"); font-weight: 100 900; }
 @font-face { font-family: "Noto Sans"; src: url("${font("noto-sans/NotoSans-wght-latin.woff2")}"); font-weight: 300 700; }
-html, body { margin: 0; width: 1200px; height: 630px; background: #fff; color: #12302c; }
+html, body { margin: 0; width: 1200px; height: 630px; background: #f4f7f6; color: #1f3632; }
 body { box-sizing: border-box; padding: 72px 88px; font-family: Estedad, "Noto Sans", sans-serif;
   display: flex; flex-direction: column; justify-content: space-between;
   border-block-end: 14px solid #00a693; }
@@ -40,7 +40,7 @@ body { box-sizing: border-box; padding: 72px 88px; font-family: Estedad, "Noto S
 h1 { margin: 0; max-width: 900px; font-size: 76px; font-weight: 800; line-height: ${lang === "fa" ? 1.35 : 1.05};
   letter-spacing: ${lang === "fa" ? 0 : "-0.025em"}; }
 ul { display: flex; gap: 40px; margin: 0; padding: 0; list-style: none; }
-li { position: relative; color: #56706b; opacity: .6; font-size: 40px; font-weight: 800; }
+li { position: relative; color: #566d69; opacity: .55; font-size: 40px; font-weight: 800; }
 li::after { content: ""; position: absolute; inset-inline: -4px; top: ${lang === "fa" ? "58%" : "55%"};
   height: 4px; border-radius: 4px; background: #00a693; }
 </style></head><body>
