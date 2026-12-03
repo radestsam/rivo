@@ -213,14 +213,14 @@ describe("tab title and shortcuts", () => {
     it("shows the number of open tasks in the tab title", async () => {
         setup();
         await screen.findByText("Nothing here yet. Add a task.");
-        await waitFor(() => expect(document.title).toBe("Rivo"));
+        await waitFor(() => expect(document.title).toBe("Rivo - No open tasks"));
         await addTask("One");
         await waitFor(() => expect(document.title).toBe("Rivo - 1 task left"));
         await addTask("Two");
         await waitFor(() => expect(document.title).toBe("Rivo - 2 tasks left"));
         fireEvent.click(screen.getByRole("checkbox", { name: "One" }));
         fireEvent.click(screen.getByRole("checkbox", { name: "Two" }));
-        await waitFor(() => expect(document.title).toBe("Rivo"));
+        await waitFor(() => expect(document.title).toBe("Rivo - No open tasks"));
     });
 
     it("uses Persian words and digits in the tab title", async () => {

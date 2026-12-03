@@ -12,6 +12,7 @@ export interface Messages {
     emptyState: string;
     remaining: (count: number, formatted: string) => string;
     allDone: string;
+    noOpenTasks: string;
     completedHeading: string;
     completeTask: (text: string) => string;
     editTask: (text: string) => string;
@@ -53,6 +54,7 @@ export const en: Messages = {
     emptyState: "Nothing here yet. Add a task.",
     remaining: (count, n) => (count === 1 ? "1 task left" : `${n} tasks left`),
     allDone: "All done.",
+    noOpenTasks: "No open tasks",
     completedHeading: "Completed",
     completeTask: (text) => `Done: ${text}`,
     editTask: (text) => `Edit: ${text}`,
