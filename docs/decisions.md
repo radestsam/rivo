@@ -1,0 +1,43 @@
+# Decisions
+
+> **Read this when:** You plan a change and want to know what is already settled.  
+> **Files:** whole repository  
+> **Related:** [BUILD_PLAN.md](BUILD_PLAN.md), [architecture.md](architecture.md)
+
+These decisions were settled with the maintainer on 2026-12-03. Where they differ from
+[BUILD_PLAN.md](BUILD_PLAN.md), this file wins.
+
+## Product
+
+| Topic        | Decision                                                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Name         | Rivo. The wordmark is "Rivo" in English and "ریوو" in Persian. The extension name is localized through `_locales`.                  |
+| Languages    | English and فارسی only. **English is the default.** There is no Automatic mode, so the browser language is never read.              |
+| Theme        | System (default), Light, Dark.                                                                                                      |
+| Visual style | Monochrome with one muted teal accent (`#2f7a74` light, `#6fbdb5` dark). No background image.                                       |
+| Fonts        | Estedad (Persian) and Noto Sans (Latin), bundled as variable WOFF2. The font that matches the UI language comes first in the stack. |
+| Icon         | Placeholder: white capital "R" in a teal rounded square (`assets/icon.svg`). Replaceable.                                           |
+| Edit on blur | Leaving the edit field saves valid text. Empty or too-long text keeps the original. Escape always cancels.                          |
+| Undo         | 5 seconds after a delete. Pauses while hovered or focused. Only the latest delete.                                                  |
+| Counts       | The Persian UI shows Persian digits in counts. Task text is never converted.                                                        |
+| Backup       | `"format": "rivo-backup"`, `schemaVersion: 1`, file `rivo-backup-YYYY-MM-DD.json`. Import replaces all data after confirmation.     |
+
+## Technology
+
+| Topic       | Decision                                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Stack       | WXT, Preact, TypeScript, plain CSS, pnpm.                                                                                      |
+| Manifest    | MV3 for Chrome and Firefox. Permissions: `storage` only.                                                                       |
+| Firefox     | Gecko ID `rivo@radestsam.github.io`, minimum version 140, `data_collection_permissions: none`.                                 |
+| Node / pnpm | Node 26 (`.nvmrc`), pnpm pinned by `packageManager`.                                                                           |
+| TypeScript  | 6.0, because typescript-eslint does not support 7 yet.                                                                         |
+| Tests       | Vitest + Testing Library for units and components; one Playwright smoke test in Chromium. Firefox and Edge are tested by hand. |
+| CI          | Thin workflows that call `scripts/ci/`. See [ci-cd.md](ci-cd.md).                                                              |
+| Release     | A `vX.Y.Z` tag on `main` builds zips and creates a GitHub Release. Store uploads stay manual.                                  |
+| License     | MIT, © 2026 Hesam Rad.                                                                                                         |
+
+## Process
+
+- The first scaffold was pushed straight to `main`. Every later change goes through a
+  branch and a pull request.
+- The maintainer reviews all Persian text in `src/i18n/fa.ts` before a release.

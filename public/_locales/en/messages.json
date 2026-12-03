@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Rivo",
+    "description": "Extension name."
+  },
+  "extDescription": {
+    "message": "A private, minimal to-do list on your New Tab page. Everything stays in your browser.",
+    "description": "Extension description in the store and the extensions page."
+  }
+}
