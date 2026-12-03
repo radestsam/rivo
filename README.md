@@ -2,6 +2,8 @@
 
 A private, minimal to-do list on your browser's New Tab page, in English and Persian.
 
+Website: https://radestsam.github.io/rivo/
+
 Open a new tab, write a task, cross it off. That is the whole product. Rivo has no
 account, no server, no analytics and no sync: your tasks stay in your browser.
 
@@ -62,6 +64,12 @@ make hooks     # format on commit, run the checks on push
 make help      # every command
 make check     # what CI runs, except the workflow linters
 ```
+
+The website is plain HTML and CSS in `site/`, in English (`site/index.html`) and Persian
+(`site/fa/index.html`). `make site-serve` builds it with the bundled fonts and serves it
+locally. The build fills in the version and the FAQ structured data from the page text.
+`make og` renders the social card images again after a change to their text. A push to
+`main` that changes the site publishes it to GitHub Pages.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Design and decisions:
 [docs/architecture.md](docs/architecture.md), [docs/decisions.md](docs/decisions.md) and

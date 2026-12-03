@@ -1,7 +1,7 @@
 # CI/CD
 
 > **Read this when:** You change a workflow, make a release, or debug a CI job.  
-> **Files:** `.githooks/`, `Makefile`, `.github/workflows/`, `.github/zizmor.yml`, `.github/actions/setup/`, `.github/dependabot.yml`, `scripts/ci/`, `scripts/check-manifest.mjs`  
+> **Files:** `.githooks/`, `.github/workflows/pages.yml`, `scripts/ci/build-site.sh`, `Makefile`, `.github/workflows/`, `.github/zizmor.yml`, `.github/actions/setup/`, `.github/dependabot.yml`, `scripts/ci/`, `scripts/check-manifest.mjs`  
 > **Related:** [release-checklist.md](release-checklist.md), [decisions.md](decisions.md)
 
 The workflows hold almost no logic. Each step calls a script in `scripts/ci/`, so
@@ -9,10 +9,11 @@ The workflows hold almost no logic. Each step calls a script in `scripts/ci/`, s
 
 ## When it runs
 
-| Event                                  | Workflow      | What runs                                                                      |
-| -------------------------------------- | ------------- | ------------------------------------------------------------------------------ |
-| Pull request to `main`, push to `main` | `ci.yml`      | Lint, workflow lint, tests, both builds, manifest check, Playwright smoke test |
-| Push of a tag `vX.Y.Z`                 | `release.yml` | All checks again, then zips and a GitHub Release                               |
+| Event                                                                   | Workflow      | What runs                                                                      |
+| ----------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------ |
+| Pull request to `main`, push to `main`                                  | `ci.yml`      | Lint, workflow lint, tests, both builds, manifest check, Playwright smoke test |
+| Push to `main` that changes `site/`, the fonts or the icons; manual run | `pages.yml`   | Builds `_site` and publishes it to GitHub Pages                                |
+| Push of a tag `vX.Y.Z`                                                  | `release.yml` | All checks again, then zips and a GitHub Release                               |
 
 ## Jobs and scripts
 
@@ -48,7 +49,8 @@ The smoke test also fails if the page makes any request outside the extension.
 Keep these rules.
 
 - **Pin every action by commit SHA**, with the version in a comment. Dependabot updates them.
-- **Give the token `contents: read`.** Only the release job asks for `contents: write`.
+- **Give the token `contents: read`.** Only the release job asks for `contents: write`, and
+  only the Pages deploy job asks for `pages: write` and `id-token: write`.
 - **Set `persist-credentials: false` on every checkout.**
 - **Never write `${{ ... }}` into a `run` block.** Pass values through `env:`. zizmor checks this.
 - **Cancel superseded runs for pull requests only.** A release run is never cancelled.

@@ -13,3 +13,4 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Local storage in `storage.local`, one record per task, kept in step across open New Tab pages.
 - JSON backup export and validated import that replaces local data after confirmation.
 - Bundled Estedad and Noto Sans fonts. No network requests.
+- Website in English and Persian, published to GitHub Pages.

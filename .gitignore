@@ -13,3 +13,6 @@ web-ext.config.ts
 # Agent files, local to each clone. See CLAUDE.md.
 TASKS.md
 notes/
+
+# The built website. See scripts/ci/build-site.sh.
+_site/
