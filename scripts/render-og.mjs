@@ -16,13 +16,13 @@ const cards = {
     en: {
         dir: "ltr",
         name: "Rivo",
-        title: "A to-do list on every new tab. Nothing else.",
+        title: "Just a to-do list!",
         crossed: ["Accounts", "Cloud sync", "Analytics", "Ads"],
     },
     fa: {
         dir: "rtl",
         name: "ریوو",
-        title: "فهرست کارهایتان در هر زبانهٔ جدید. همین.",
+        title: "فهرست کارهایتان در هر زبانه جدید. همین.",
         crossed: ["حساب کاربری", "همگام‌سازی ابری", "آمارگیری", "آگهی"],
     },
 };
