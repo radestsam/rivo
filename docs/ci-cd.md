@@ -1,7 +1,7 @@
 # CI/CD
 
 > **Read this when:** You change a workflow, make a release, or debug a CI job.  
-> **Files:** `.github/workflows/`, `.github/actions/setup/`, `.github/dependabot.yml`, `scripts/ci/`, `scripts/check-manifest.mjs`  
+> **Files:** `.github/workflows/`, `.github/zizmor.yml`, `.github/actions/setup/`, `.github/dependabot.yml`, `scripts/ci/`, `scripts/check-manifest.mjs`  
 > **Related:** [release-checklist.md](release-checklist.md), [decisions.md](decisions.md)
 
 The workflows hold almost no logic. Each step calls a script in `scripts/ci/`, so
@@ -54,6 +54,9 @@ These come from `radestsam/ai-starter-kit`. Keep them.
 - **Cancel superseded runs for pull requests only.** A release run is never cancelled.
 - **Pin the workflow linters** (`ZIZMOR_VERSION`, `ACTIONLINT_PY_VERSION` in `scripts/ci/lib.sh`).
   Dependabot does not see them: bump them by hand.
+- **Disable a zizmor rule only with a reason** in `.github/zizmor.yml`. Today only
+  `self-repository` is off: it asks for the new `$/` local-action syntax, which
+  actionlint does not accept yet.
 
 ## Dependabot
 

@@ -1,0 +1,6 @@
+# zizmor configuration. See docs/ci-cd.md.
+rules:
+  # Suggests GitHub's new `$/` syntax for local actions in place of `./`.
+  # `./` works, and actionlint does not yet accept `$/`. Revisit when it does.
+  self-repository:
+    disable: true
