@@ -1,0 +1,58 @@
+name: Release
+
+# A tag vX.Y.Z on main runs every check again, then attaches the Chrome/Edge
+# zip, the Firefox zip and the Firefox sources zip to a GitHub Release.
+# Uploading to the browser stores stays manual: see docs/release-checklist.md.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Lint
+        run: bash scripts/ci/lint.sh
+      - name: Test
+        run: bash scripts/ci/test.sh
+      - name: Build
+        run: bash scripts/ci/build.sh
+      - name: Playwright smoke test
+        run: bash scripts/ci/e2e.sh
+
+  release:
+    name: Publish GitHub Release
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # The only job that can write: it creates the release.
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Package and release
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/release.sh

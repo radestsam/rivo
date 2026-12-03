@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "ریوو",
+    "description": "Extension name."
+  },
+  "extDescription": {
+    "message": "فهرست کارهای ساده و خصوصی در صفحهٔ زبانهٔ جدید. همه‌چیز در مرورگر خودتان می‌ماند.",
+    "description": "Extension description in the store and the extensions page."
+  }
+}

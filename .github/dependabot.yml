@@ -1,0 +1,37 @@
+# Weekly update pull requests for npm packages and GitHub Actions.
+#
+# Every ecosystem waits seven days after a release before Dependabot proposes it
+# (`cooldown`). A malicious or broken release is usually pulled or reported in
+# that time. Security updates ignore the cooldown.
+#
+# Minor and patch updates of one ecosystem arrive as a single pull request. A
+# major version gets its own pull request, because it can break the build.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1. Move by hand when it
+      # supports a newer one.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/setup
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
