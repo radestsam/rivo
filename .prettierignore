@@ -9,3 +9,4 @@ test-results/
 pnpm-lock.yaml
 # The build plan is kept as the maintainer wrote it.
 docs/BUILD_PLAN.md
+_site/

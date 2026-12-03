@@ -1,6 +1,6 @@
 # The commands people run. `make help` lists them.
 
-.PHONY: help hooks install dev dev-firefox build test e2e lint lint-workflows check icons
+.PHONY: help hooks install dev dev-firefox build test e2e lint lint-workflows check icons site site-serve
 
 help:
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 18
@@ -38,3 +38,9 @@ check: lint test e2e ## Every check that CI runs, except the workflow linters
 
 icons: ## Render assets/icon.svg to public/icon/*.png
 	node scripts/render-icons.mjs
+
+site: ## Build the website into _site
+	bash scripts/ci/build-site.sh
+
+site-serve: site ## Build the website and serve it at http://localhost:8000
+	python3 -m http.server 8000 -d _site
