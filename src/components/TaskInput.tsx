@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { useI18n } from "../app/i18n-context";
+import { directionOf } from "../domain/settings";
 import { TASK_INPUT_ID } from "../app/use-app-controller";
 import { MAX_TASK_LENGTH, textLength } from "../domain/task";
 
@@ -9,7 +10,7 @@ interface Props {
 
 /** One line. Enter adds; the field clears only after the task is saved. */
 export function TaskInput({ onAdd }: Props) {
-    const { t, n } = useI18n();
+    const { t, n, language } = useI18n();
     const [value, setValue] = useState("");
     const [busy, setBusy] = useState(false);
     const tooLong = textLength(value.trim()) > MAX_TASK_LENGTH;
@@ -29,8 +30,9 @@ export function TaskInput({ onAdd }: Props) {
                 id={TASK_INPUT_ID}
                 class="task-input"
                 type="text"
-                // Empty: follow the page, so the placeholder sits on the right in Persian.
-                dir={value ? "auto" : undefined}
+                // Empty: use the page direction, so in Persian the caret and the
+                // placeholder start on the right. With text: follow the text.
+                dir={value ? "auto" : directionOf(language)}
                 aria-label={t.newTaskLabel}
                 placeholder={t.newTaskPlaceholder}
                 autocomplete="off"

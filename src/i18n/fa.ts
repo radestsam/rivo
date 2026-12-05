@@ -7,7 +7,7 @@ import type { Messages } from "./en";
 export const fa: Messages = {
     wordmark: "ریوو",
     newTaskLabel: "کار جدید",
-    newTaskPlaceholder: "افزودن کار",
+    newTaskPlaceholder: "چی در ذهن داری؟",
     tooLong: (max) => `هر کار حداکثر ${max} نویسه می‌تواند داشته باشد.`,
     emptyState: "هنوز کاری اضافه نکرده‌اید. یک کار بنویسید.",
     remaining: (_count, n) => `${n} کار باقی‌مانده`,

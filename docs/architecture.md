@@ -48,6 +48,8 @@ succeeds, so text is never lost.
 - `<html lang dir>` follows the UI language. CSS uses logical properties only.
 - Task text and the edit field use `dir="auto"` and `unicode-bidi: plaintext`, so each
   task picks its own direction. The checkbox side follows the page, not the task.
+- The empty new-task field takes the page direction, so in Persian the caret and the
+  placeholder start on the right. Once the user types, it follows the text.
 - Strings with a number or task name are functions in `src/i18n/*.ts`, so each language
   orders its own words.
 

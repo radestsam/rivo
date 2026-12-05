@@ -276,6 +276,15 @@ describe("settings", () => {
         await waitFor(() => expect(document.documentElement).not.toHaveAttribute("data-theme"));
     });
 
+    it("starts the empty new-task field on the right in Persian", async () => {
+        setup({ "settings:v1": { language: "fa", theme: "system" } });
+        const field = await input("کار جدید");
+        expect(field).toHaveAttribute("dir", "rtl");
+        expect(field).toHaveAttribute("placeholder", "چی در ذهن داری؟");
+        fireEvent.input(field, { target: { value: "Review" } });
+        expect(field).toHaveAttribute("dir", "auto");
+    });
+
     it("shows Persian digits in the count", async () => {
         setup({ "settings:v1": { language: "fa", theme: "system" } });
         await addTask("یک", "کار جدید");
