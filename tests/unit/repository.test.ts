@@ -68,14 +68,22 @@ describe("task repository", () => {
 describe("settings repository", () => {
     it("returns defaults when nothing is stored", async () => {
         const repo = createSettingsRepository(createMemoryStorageArea());
-        expect(await repo.getSettings()).toEqual({ language: "en", theme: "system" });
+        expect(await repo.getSettings()).toEqual({
+            language: "en",
+            theme: "system",
+            showCompleted: true,
+        });
     });
 
     it("repairs broken fields with defaults", async () => {
         const repo = createSettingsRepository(
             createMemoryStorageArea({ "settings:v1": { language: "fa", theme: "neon" } }),
         );
-        expect(await repo.getSettings()).toEqual({ language: "fa", theme: "system" });
+        expect(await repo.getSettings()).toEqual({
+            language: "fa",
+            theme: "system",
+            showCompleted: true,
+        });
     });
 
     it("saves and notifies", async () => {
@@ -83,23 +91,55 @@ describe("settings repository", () => {
         const repo = createSettingsRepository(area);
         const listener = vi.fn();
         repo.subscribe(listener);
-        await repo.saveSettings({ language: "fa", theme: "dark" });
+        const next = { language: "fa", theme: "dark", showCompleted: false } as const;
+        await repo.saveSettings(next);
         await flush();
-        expect(listener).toHaveBeenCalledWith({ language: "fa", theme: "dark" });
-        expect(await repo.getSettings()).toEqual({ language: "fa", theme: "dark" });
+        expect(listener).toHaveBeenCalledWith(next);
+        expect(await repo.getSettings()).toEqual(next);
     });
 });
 
 describe("ensureSchema", () => {
-    it("records version 1 on first run", async () => {
+    it("records version 2 on first run", async () => {
         const area = createMemoryStorageArea();
         await ensureSchema(area);
-        expect(area.data.get("meta:schemaVersion")).toBe(1);
+        expect(area.data.get("meta:schemaVersion")).toBe(2);
     });
 
     it("refuses data from a newer schema and leaves it alone", async () => {
-        const area = createMemoryStorageArea({ "meta:schemaVersion": 2 });
+        const area = createMemoryStorageArea({ "meta:schemaVersion": 3 });
         await expect(ensureSchema(area)).rejects.toBeInstanceOf(NewerSchemaError);
+        expect(area.data.get("meta:schemaVersion")).toBe(3);
+    });
+
+    it("migrates schema 1: order becomes createdAt, completed tasks stay shown", async () => {
+        const oldA: Record<string, unknown> = { ...createTask("a", ID_A, 7) };
+        delete oldA.order;
+        const area = createMemoryStorageArea({
+            "meta:schemaVersion": 1,
+            [`task:${ID_A}`]: oldA,
+            [`task:${ID_B}`]: { id: ID_B, text: 42 },
+            "settings:v1": { language: "fa", theme: "dark" },
+        });
+        await ensureSchema(area);
+        expect(area.data.get(`task:${ID_A}`)).toEqual({ ...oldA, order: 7 });
+        expect(area.data.get(`task:${ID_B}`)).toEqual({ id: ID_B, text: 42 });
+        expect(area.data.get("settings:v1")).toEqual({
+            language: "fa",
+            theme: "dark",
+            showCompleted: true,
+        });
         expect(area.data.get("meta:schemaVersion")).toBe(2);
+    });
+
+    it("keeps version 1 when the migration write fails, so it runs again", async () => {
+        const oldA: Record<string, unknown> = { ...createTask("a", ID_A, 7) };
+        delete oldA.order;
+        const area = createMemoryStorageArea({ "meta:schemaVersion": 1, [`task:${ID_A}`]: oldA });
+        area.failNextWrite();
+        await expect(ensureSchema(area)).rejects.toThrow();
+        expect(area.data.get("meta:schemaVersion")).toBe(1);
+        await ensureSchema(area);
+        expect(area.data.get(`task:${ID_A}`)).toEqual({ ...oldA, order: 7 });
     });
 });

@@ -429,6 +429,54 @@ a:hover {
     }
 }
 
+/* ---- Manual order: drag handle and drag feedback */
+
+.task {
+    position: relative;
+}
+
+.task-handle {
+    margin-inline-end: -0.5rem;
+    inline-size: 1.75rem;
+    opacity: 0;
+    cursor: grab;
+    touch-action: none;
+    transition: opacity 120ms ease;
+}
+
+.task:hover .task-handle,
+.task:focus-within .task-handle,
+.task.is-dragging .task-handle {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .task-handle {
+        opacity: 1;
+    }
+}
+
+.is-sorting .task {
+    transition: transform 150ms ease;
+}
+
+.is-sorting,
+.is-sorting * {
+    user-select: none;
+}
+
+.task.is-dragging {
+    z-index: 1;
+    background: var(--surface);
+    border-radius: var(--r-sm);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+    transition: none;
+}
+
+.task.is-dragging .task-handle {
+    cursor: grabbing;
+}
+
 .completed-section {
     margin-block-start: 1.75rem;
 }

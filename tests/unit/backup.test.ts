@@ -16,7 +16,7 @@ const tasks = [
         2000,
     ),
 ];
-const settings = { language: "fa", theme: "dark" } as const;
+const settings = { language: "fa", theme: "dark", showCompleted: false } as const;
 const now = new Date("2026-12-03T08:00:00.000Z");
 
 const validJson = () => serializeBackup(createBackup(tasks, settings, now));
@@ -92,6 +92,23 @@ describe("backup", () => {
             ok: false,
             error: "too-large",
         });
+    });
+
+    it("accepts settings without showCompleted, from older backups", () => {
+        const json = withChange((d) => (d.settings = { language: "fa", theme: "dark" }));
+        const result = parseBackup(json);
+        expect(result.ok && result.backup.settings).toEqual({
+            language: "fa",
+            theme: "dark",
+            showCompleted: true,
+        });
+    });
+
+    it("rejects a showCompleted that is not a boolean", () => {
+        const json = withChange(
+            (d) => (d.settings = { language: "fa", theme: "dark", showCompleted: "no" }),
+        );
+        expect(parseBackup(json)).toEqual({ ok: false, error: "invalid-data" });
     });
 
     it("accepts a large valid backup", () => {

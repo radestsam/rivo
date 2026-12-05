@@ -160,6 +160,24 @@ export function SettingsDialog({
                 </div>
             </fieldset>
 
+            <fieldset class="segmented">
+                <legend>{t.completedTasks}</legend>
+                <div class="segmented-track">
+                    {([true, false] as const).map((show) => (
+                        <label key={String(show)}>
+                            <input
+                                type="radio"
+                                name="show-completed"
+                                value={show ? "show" : "hide"}
+                                checked={settings.showCompleted === show}
+                                onChange={() => onChange({ showCompleted: show })}
+                            />
+                            <span>{show ? t.show : t.hide}</span>
+                        </label>
+                    ))}
+                </div>
+            </fieldset>
+
             <section class="settings-section" aria-labelledby="backup-heading">
                 <h3 id="backup-heading">{t.dataHeading}</h3>
                 <p class="hint">{t.dataHint}</p>

@@ -18,6 +18,8 @@ export const fa: Messages = {
     editTask: (text) => `ویرایش: ${text}`,
     editTaskLabel: "ویرایش کار",
     deleteTask: (text) => `حذف: ${text}`,
+    moveTask: (text) => `جابه‌جایی: ${text}`,
+    moveHint: "برای جابه‌جایی بکشید، یا کلیدهای جهت‌نمای بالا و پایین را بزنید.",
     taskDeleted: "کار حذف شد.",
     undo: "بازگردانی",
     settings: "تنظیمات",
@@ -27,6 +29,9 @@ export const fa: Messages = {
     themeSystem: "سیستم",
     themeLight: "روشن",
     themeDark: "تیره",
+    completedTasks: "کارهای انجام‌شده",
+    show: "نمایش",
+    hide: "پنهان",
     dataHeading: "پشتیبان",
     dataHint:
         "ریوو همگام‌سازی نمی‌کند. برای نگه‌داشتن نسخه پشتیبان یا انتقال کارها به مرورگری دیگر، از داده‌ها خروجی بگیرید.",

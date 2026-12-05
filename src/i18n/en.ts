@@ -18,6 +18,8 @@ export interface Messages {
     editTask: (text: string) => string;
     editTaskLabel: string;
     deleteTask: (text: string) => string;
+    moveTask: (text: string) => string;
+    moveHint: string;
     taskDeleted: string;
     undo: string;
     settings: string;
@@ -27,6 +29,9 @@ export interface Messages {
     themeSystem: string;
     themeLight: string;
     themeDark: string;
+    completedTasks: string;
+    show: string;
+    hide: string;
     dataHeading: string;
     dataHint: string;
     exportData: string;
@@ -60,6 +65,8 @@ export const en: Messages = {
     editTask: (text) => `Edit: ${text}`,
     editTaskLabel: "Edit task",
     deleteTask: (text) => `Delete: ${text}`,
+    moveTask: (text) => `Move: ${text}`,
+    moveHint: "Drag to move. Or press the Up and Down arrow keys.",
     taskDeleted: "Task deleted.",
     undo: "Undo",
     settings: "Settings",
@@ -69,6 +76,9 @@ export const en: Messages = {
     themeSystem: "System",
     themeLight: "Light",
     themeDark: "Dark",
+    completedTasks: "Completed tasks",
+    show: "Show",
+    hide: "Hide",
     dataHeading: "Backup",
     dataHint:
         "Rivo does not sync. Export a file to keep a backup or to move your tasks to another browser.",
