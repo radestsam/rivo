@@ -133,7 +133,9 @@ export function useAppController(services: AppServices, initialSettings: AppSett
         const task = findTask(id);
         if (!task) return;
         const next = setTaskCompleted(task, completed, services.now());
-        requestFocus(checkboxId(id));
+        // A task completed while completed tasks are hidden leaves the list,
+        // so focus goes to the new-task field instead of its checkbox.
+        requestFocus(completed && !settings.showCompleted ? TASK_INPUT_ID : checkboxId(id));
         await commitTask(task, next, () => taskRepo.saveTask(next));
     };
 

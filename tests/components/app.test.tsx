@@ -348,8 +348,46 @@ describe("settings", () => {
         expect(screen.getByRole("button", { name: "تنظیمات" })).toBeInTheDocument();
         expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("ریوو");
         await waitFor(() =>
-            expect(storage.data.get("settings:v1")).toEqual({ language: "fa", theme: "system" }),
+            expect(storage.data.get("settings:v1")).toEqual({
+                language: "fa",
+                theme: "system",
+                showCompleted: true,
+            }),
         );
+    });
+
+    it("hides and shows completed tasks, and saves the choice", async () => {
+        const { storage } = setup();
+        await addTask("Open");
+        await addTask("Finished");
+        fireEvent.click(screen.getByRole("checkbox", { name: "Finished" }));
+        expect(await screen.findByRole("region", { name: "Completed" })).toBeInTheDocument();
+
+        const dialog = await openSettings();
+        fireEvent.click(within(dialog).getByLabelText("Hide"));
+        await waitFor(() =>
+            expect(screen.queryByRole("region", { name: "Completed", hidden: true })).toBeNull(),
+        );
+        await waitFor(() =>
+            expect(storage.data.get("settings:v1")).toMatchObject({ showCompleted: false }),
+        );
+        expect(screen.getByText("1 task left", { exact: true })).toBeInTheDocument();
+
+        fireEvent.click(within(dialog).getByLabelText("Show"));
+        expect(
+            await screen.findByRole("region", { name: "Completed", hidden: true }),
+        ).toBeInTheDocument();
+    });
+
+    it("moves focus to the new-task field when a completed task leaves the list", async () => {
+        setup({ "settings:v1": { language: "en", theme: "system", showCompleted: false } });
+        await addTask("Done soon");
+        fireEvent.click(screen.getByRole("checkbox", { name: "Done soon" }));
+        await waitFor(() =>
+            expect(screen.queryByRole("checkbox", { name: "Done soon" })).toBeNull(),
+        );
+        await waitFor(async () => expect(await input()).toHaveFocus());
+        expect(screen.getByText("All done.")).toBeInTheDocument();
     });
 
     it("applies a saved theme", async () => {
@@ -391,7 +429,11 @@ describe("settings", () => {
         const { storage } = setup();
         await addTask("Old task");
         const imported = setTaskCompleted(createTask("Imported", nextId(), 1), true, 2);
-        const backup = createBackup([imported], { language: "en", theme: "light" }, new Date());
+        const backup = createBackup(
+            [imported],
+            { language: "en", theme: "light", showCompleted: true },
+            new Date(),
+        );
 
         const dialog = await openSettings();
         chooseFile(dialog, serializeBackup(backup));
@@ -404,7 +446,11 @@ describe("settings", () => {
         expect(await within(dialog).findByText("Imported 1 tasks.")).toBeInTheDocument();
         expect(screen.queryByRole("checkbox", { name: "Old task" })).toBeNull();
         expect(screen.getByRole("checkbox", { name: "Imported" })).toBeChecked();
-        expect(storage.data.get("settings:v1")).toEqual({ language: "en", theme: "light" });
+        expect(storage.data.get("settings:v1")).toEqual({
+            language: "en",
+            theme: "light",
+            showCompleted: true,
+        });
     });
 
     it("rejects a malformed file and changes nothing", async () => {

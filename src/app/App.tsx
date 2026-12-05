@@ -101,6 +101,7 @@ export function App({ services, initialSettings = null }: Props) {
                                 onDelete={app.deleteTask}
                                 onEditDone={(id) => app.requestFocus(textId(id))}
                                 onMove={app.moveTask}
+                                showCompleted={app.settings.showCompleted}
                             />
                         </>
                     )}

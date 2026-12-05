@@ -68,14 +68,22 @@ describe("task repository", () => {
 describe("settings repository", () => {
     it("returns defaults when nothing is stored", async () => {
         const repo = createSettingsRepository(createMemoryStorageArea());
-        expect(await repo.getSettings()).toEqual({ language: "en", theme: "system" });
+        expect(await repo.getSettings()).toEqual({
+            language: "en",
+            theme: "system",
+            showCompleted: true,
+        });
     });
 
     it("repairs broken fields with defaults", async () => {
         const repo = createSettingsRepository(
             createMemoryStorageArea({ "settings:v1": { language: "fa", theme: "neon" } }),
         );
-        expect(await repo.getSettings()).toEqual({ language: "fa", theme: "system" });
+        expect(await repo.getSettings()).toEqual({
+            language: "fa",
+            theme: "system",
+            showCompleted: true,
+        });
     });
 
     it("saves and notifies", async () => {
@@ -83,10 +91,11 @@ describe("settings repository", () => {
         const repo = createSettingsRepository(area);
         const listener = vi.fn();
         repo.subscribe(listener);
-        await repo.saveSettings({ language: "fa", theme: "dark" });
+        const next = { language: "fa", theme: "dark", showCompleted: false } as const;
+        await repo.saveSettings(next);
         await flush();
-        expect(listener).toHaveBeenCalledWith({ language: "fa", theme: "dark" });
-        expect(await repo.getSettings()).toEqual({ language: "fa", theme: "dark" });
+        expect(listener).toHaveBeenCalledWith(next);
+        expect(await repo.getSettings()).toEqual(next);
     });
 });
 
@@ -103,7 +112,7 @@ describe("ensureSchema", () => {
         expect(area.data.get("meta:schemaVersion")).toBe(3);
     });
 
-    it("migrates schema 1 tasks: order becomes createdAt", async () => {
+    it("migrates schema 1: order becomes createdAt, completed tasks stay shown", async () => {
         const oldA: Record<string, unknown> = { ...createTask("a", ID_A, 7) };
         delete oldA.order;
         const area = createMemoryStorageArea({
@@ -115,7 +124,11 @@ describe("ensureSchema", () => {
         await ensureSchema(area);
         expect(area.data.get(`task:${ID_A}`)).toEqual({ ...oldA, order: 7 });
         expect(area.data.get(`task:${ID_B}`)).toEqual({ id: ID_B, text: 42 });
-        expect(area.data.get("settings:v1")).toEqual({ language: "fa", theme: "dark" });
+        expect(area.data.get("settings:v1")).toEqual({
+            language: "fa",
+            theme: "dark",
+            showCompleted: true,
+        });
         expect(area.data.get("meta:schemaVersion")).toBe(2);
     });
 
