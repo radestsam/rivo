@@ -263,6 +263,13 @@ a:hover {
     color: var(--faint);
 }
 
+/* "plaintext" takes the direction from the text. An empty field has no text,
+ * so the browser puts the caret on the left even in Persian. Use the element
+ * direction until the user types. */
+.task-input:placeholder-shown {
+    unicode-bidi: isolate;
+}
+
 .task-input:focus-visible,
 .task-edit-input:focus-visible {
     outline: none;
