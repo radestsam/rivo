@@ -29,6 +29,9 @@ export const fa: Messages = {
     themeSystem: "سیستم",
     themeLight: "روشن",
     themeDark: "تیره",
+    completedTasks: "کارهای انجام‌شده",
+    show: "نمایش",
+    hide: "پنهان",
     dataHeading: "پشتیبان",
     dataHint:
         "ریوو همگام‌سازی نمی‌کند. برای نگه‌داشتن نسخه پشتیبان یا انتقال کارها به مرورگری دیگر، از داده‌ها خروجی بگیرید.",

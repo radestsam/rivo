@@ -24,7 +24,7 @@ All data lives in `storage.local`:
 
 ```text
 meta:schemaVersion  -> 2
-settings:v1         -> { language: 'en' | 'fa', theme: 'system' | 'light' | 'dark' }
+settings:v1         -> { language: 'en' | 'fa', theme: 'system' | 'light' | 'dark', showCompleted: boolean }
 task:<uuid>         -> { id, text, completed, createdAt, updatedAt, completedAt, order }
 ```
 
@@ -37,6 +37,8 @@ task:<uuid>         -> { id, text, completed, createdAt, updatedAt, completedAt,
 - Schema 2 added `order`. The migration from schema 1 sets `order` to `createdAt`, so the
   list keeps its old order. A record or backup task without `order` still loads, with
   `order` equal to `createdAt`.
+- Schema 2 also added `showCompleted` to the settings. The migration sets it to `true`.
+  Settings or a backup without it load with `showCompleted: true`.
 
 ## Task Order
 

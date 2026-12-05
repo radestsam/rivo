@@ -11,6 +11,8 @@ interface Props {
     onDelete: (id: string) => void;
     onEditDone: (id: string) => void;
     onMove: (id: string, toIndex: number) => void;
+    /** False hides the Completed section. */
+    showCompleted?: boolean;
 }
 
 /** A drag in progress. Positions are in CSS pixels on the block axis. */
@@ -42,18 +44,19 @@ function shiftFor(drag: Drag, index: number): number {
 }
 
 /**
- * Active tasks, then completed tasks under their own heading. The user can
+ * Active tasks, then completed tasks under their own heading, unless the user
+ * hides them in Settings. The user can
  * drag an active task by its handle to a new place, or move it one place with
  * the Up and Down arrow keys while the handle has focus.
  */
-export function TaskList({ tasks, onMove, ...handlers }: Props) {
+export function TaskList({ tasks, onMove, showCompleted = true, ...handlers }: Props) {
     const { t } = useI18n();
     const list = useRef<HTMLUListElement>(null);
     const [drag, setDrag] = useState<Drag | null>(null);
     if (tasks.length === 0) return <p class="empty-state">{t.emptyState}</p>;
 
     const active = tasks.filter((task) => !task.completed);
-    const completed = tasks.filter((task) => task.completed);
+    const completed = showCompleted ? tasks.filter((task) => task.completed) : [];
 
     const handleFor = (task: Task, index: number): MoveHandle | undefined => {
         if (active.length < 2) return undefined;

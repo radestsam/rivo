@@ -29,6 +29,9 @@ export interface Messages {
     themeSystem: string;
     themeLight: string;
     themeDark: string;
+    completedTasks: string;
+    show: string;
+    hide: string;
     dataHeading: string;
     dataHint: string;
     exportData: string;
@@ -73,6 +76,9 @@ export const en: Messages = {
     themeSystem: "System",
     themeLight: "Light",
     themeDark: "Dark",
+    completedTasks: "Completed tasks",
+    show: "Show",
+    hide: "Hide",
     dataHeading: "Backup",
     dataHint:
         "Rivo does not sync. Export a file to keep a backup or to move your tasks to another browser.",

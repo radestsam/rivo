@@ -14,7 +14,8 @@ account, no server, no analytics and no sync: your tasks stay in your browser.
 - Press `/` to start typing a task. The tab title shows how many tasks are left.
 - Drag tasks up and down to put them in your own order. On the keyboard, focus a task's
   move handle and press the Up or Down arrow key. New tasks go to the end.
-- Completed tasks stay visible, crossed off, under their own heading.
+- Completed tasks stay visible, crossed off, under their own heading. To hide them, open
+  Settings and set Completed tasks to Hide.
 - English and Persian interface. Persian uses a right-to-left layout, and each task
   picks its own direction, so `Review گزارش مالی` reads correctly in either language.
 - System, light and dark themes.

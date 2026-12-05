@@ -1,5 +1,5 @@
 import type { StorageArea } from "./storage-area";
-import { isTaskKey, SCHEMA_VERSION, SCHEMA_VERSION_KEY } from "./storage-keys";
+import { isTaskKey, SCHEMA_VERSION, SCHEMA_VERSION_KEY, SETTINGS_KEY } from "./storage-keys";
 
 export class NewerSchemaError extends Error {
     constructor(readonly storedVersion: number) {
@@ -11,6 +11,7 @@ export class NewerSchemaError extends Error {
  * Schema 1 to 2: each task record gets `order`, equal to its `createdAt`, so
  * the list keeps the old oldest-first order. Records without a numeric
  * `createdAt` are broken: they stay as they are, and the loader skips them.
+ * The settings record gets `showCompleted: true`, the old behavior.
  */
 async function migrate1to2(area: StorageArea): Promise<void> {
     const updates: Record<string, unknown> = {};
@@ -19,6 +20,13 @@ async function migrate1to2(area: StorageArea): Promise<void> {
         const record = value as Record<string, unknown>;
         if (record.order === undefined && typeof record.createdAt === "number") {
             updates[key] = { ...record, order: record.createdAt };
+        }
+    }
+    const settings = await area.get(SETTINGS_KEY);
+    if (typeof settings === "object" && settings !== null && !Array.isArray(settings)) {
+        const record = settings as Record<string, unknown>;
+        if (record.showCompleted === undefined) {
+            updates[SETTINGS_KEY] = { ...record, showCompleted: true };
         }
     }
     if (Object.keys(updates).length > 0) await area.set(updates);
