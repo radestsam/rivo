@@ -33,6 +33,19 @@ async function addTask(text: string, inputName?: string) {
     await screen.findByRole("checkbox", { name: text.trim() });
 }
 
+/** The text of each active task, in display order. */
+function activeTexts(): string[] {
+    const list = document.querySelector("main > .task-list");
+    return Array.from(list?.querySelectorAll(".task-text") ?? [], (el) => el.textContent ?? "");
+}
+
+async function storedTasks(storage: { getAll(): Promise<Record<string, unknown>> }) {
+    const all = await storage.getAll();
+    return Object.entries(all)
+        .filter(([key]) => key.startsWith("task:"))
+        .map(([, value]) => value as { text: string; order: number });
+}
+
 beforeEach(() => {
     idCounter = 0;
 });
@@ -181,6 +194,77 @@ describe("tasks", () => {
             await vi.advanceTimersByTimeAsync(5_000);
         });
         expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    });
+
+    it("has no move handle for a single task or a completed task", async () => {
+        setup();
+        await addTask("Alone");
+        expect(screen.queryByRole("button", { name: "Move: Alone" })).toBeNull();
+        await addTask("Second");
+        expect(screen.getByRole("button", { name: "Move: Alone" })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole("checkbox", { name: "Second" }));
+        await waitFor(() => expect(screen.queryByRole("button", { name: /^Move:/ })).toBeNull());
+    });
+
+    it("moves a task with the arrow keys, saves the order and keeps focus", async () => {
+        const { storage } = setup();
+        await addTask("One");
+        await addTask("Two");
+        await addTask("Three");
+        const handle = screen.getByRole("button", { name: "Move: Three" });
+        fireEvent.keyDown(handle, { key: "ArrowUp" });
+        await waitFor(() => expect(activeTexts()).toEqual(["One", "Three", "Two"]));
+        await waitFor(() =>
+            expect(screen.getByRole("button", { name: "Move: Three" })).toHaveFocus(),
+        );
+        fireEvent.keyDown(screen.getByRole("button", { name: "Move: Three" }), { key: "ArrowUp" });
+        await waitFor(() => expect(activeTexts()).toEqual(["Three", "One", "Two"]));
+        // At the top, ArrowUp does nothing.
+        fireEvent.keyDown(screen.getByRole("button", { name: "Move: Three" }), { key: "ArrowUp" });
+        expect(activeTexts()).toEqual(["Three", "One", "Two"]);
+
+        const orders = (await storedTasks(storage)).map((t) => [t.text, t.order]);
+        const sorted = [...orders].sort((a, b) => Number(a[1]) - Number(b[1]));
+        expect(sorted.map((o) => o[0])).toEqual(["Three", "One", "Two"]);
+    });
+
+    it("moves a task by dragging its handle", async () => {
+        setup();
+        await addTask("One");
+        await addTask("Two");
+        await addTask("Three");
+        // jsdom has no layout: give each row a 40 px box, one under the other.
+        const rows = screen.getAllByRole("listitem");
+        rows.forEach((row, i) => {
+            row.getBoundingClientRect = () => new DOMRect(0, i * 40, 300, 40);
+        });
+        const handle = screen.getByRole("button", { name: "Move: One" });
+        fireEvent.pointerDown(handle, { pointerId: 1, button: 0, clientY: 20 });
+        fireEvent.pointerMove(handle, { pointerId: 1, clientY: 70 });
+        expect(rows[1]).toHaveStyle({ transform: "translateY(-40px)" });
+        fireEvent.pointerMove(handle, { pointerId: 1, clientY: 110 });
+        fireEvent.pointerUp(handle, { pointerId: 1, clientY: 110 });
+        await waitFor(() => expect(activeTexts()).toEqual(["Two", "Three", "One"]));
+    });
+
+    it("puts the old order back when the move cannot be saved", async () => {
+        const { storage } = setup();
+        await addTask("One");
+        await addTask("Two");
+        storage.failNextWrite();
+        fireEvent.keyDown(screen.getByRole("button", { name: "Move: Two" }), { key: "ArrowUp" });
+        expect(await screen.findByRole("alert")).toHaveTextContent("Could not save.");
+        expect(activeTexts()).toEqual(["One", "Two"]);
+    });
+
+    it("keeps a new task at the end after a move", async () => {
+        setup();
+        await addTask("One");
+        await addTask("Two");
+        fireEvent.keyDown(screen.getByRole("button", { name: "Move: One" }), { key: "ArrowDown" });
+        await waitFor(() => expect(activeTexts()).toEqual(["Two", "One"]));
+        await addTask("Three");
+        expect(activeTexts()).toEqual(["Two", "One", "Three"]);
     });
 
     it("renders task text as text, never HTML", async () => {

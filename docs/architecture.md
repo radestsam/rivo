@@ -23,9 +23,9 @@
 All data lives in `storage.local`:
 
 ```text
-meta:schemaVersion  -> 1
+meta:schemaVersion  -> 2
 settings:v1         -> { language: 'en' | 'fa', theme: 'system' | 'light' | 'dark' }
-task:<uuid>         -> { id, text, completed, createdAt, updatedAt, completedAt }
+task:<uuid>         -> { id, text, completed, createdAt, updatedAt, completedAt, order }
 ```
 
 - One key per task: two New Tab pages that change different tasks never overwrite each
@@ -34,6 +34,21 @@ task:<uuid>         -> { id, text, completed, createdAt, updatedAt, completedAt 
 - Records that fail validation are skipped, not deleted.
 - `ensureSchema` refuses to load data from a newer schema rather than risk damaging it.
   A future schema change adds its migration there, with a test.
+- Schema 2 added `order`. The migration from schema 1 sets `order` to `createdAt`, so the
+  list keeps its old order. A record or backup task without `order` still loads, with
+  `order` equal to `createdAt`.
+
+## Task Order
+
+- Active tasks show by `order`, lowest first. Completed tasks show most recently
+  completed first, and their `order` is kept for when they are restored.
+- A new task gets an `order` after every other task, so it goes last.
+- A move writes only the moved task, with an `order` between its new neighbors. Two
+  pages that move different tasks do not overwrite each other. When the neighbors have
+  the same `order`, or no number fits between them, every active task gets a new
+  `order` in one write.
+- `moveTask` in `src/domain/task.ts` holds this logic. `TaskList` owns the drag state
+  and calls the controller only when the user drops the task.
 - `localStorage` holds only a cache of language and theme (`rivo:display`), read before
   the first render to avoid a flash. It is never the source of truth.
 

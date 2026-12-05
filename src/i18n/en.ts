@@ -18,6 +18,8 @@ export interface Messages {
     editTask: (text: string) => string;
     editTaskLabel: string;
     deleteTask: (text: string) => string;
+    moveTask: (text: string) => string;
+    moveHint: string;
     taskDeleted: string;
     undo: string;
     settings: string;
@@ -60,6 +62,8 @@ export const en: Messages = {
     editTask: (text) => `Edit: ${text}`,
     editTaskLabel: "Edit task",
     deleteTask: (text) => `Delete: ${text}`,
+    moveTask: (text) => `Move: ${text}`,
+    moveHint: "Drag to move. Or press the Up and Down arrow keys.",
     taskDeleted: "Task deleted.",
     undo: "Undo",
     settings: "Settings",

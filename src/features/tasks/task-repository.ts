@@ -6,6 +6,8 @@ export interface TaskRepository {
     listTasks(): Promise<Task[]>;
     /** Adds or overwrites one task. */
     saveTask(task: Task): Promise<void>;
+    /** Adds or overwrites several tasks in one write. */
+    saveTasks(tasks: readonly Task[]): Promise<void>;
     deleteTask(id: string): Promise<void>;
     /** Makes the stored tasks exactly `tasks`. Used by import. */
     replaceAll(tasks: readonly Task[]): Promise<void>;
@@ -30,6 +32,7 @@ export function createTaskRepository(area: StorageArea): TaskRepository {
     return {
         listTasks,
         saveTask: (task) => area.set({ [taskKey(task.id)]: task }),
+        saveTasks: (tasks) => area.set(Object.fromEntries(tasks.map((t) => [taskKey(t.id), t]))),
         deleteTask: (id) => area.remove([taskKey(id)]),
         async replaceAll(tasks) {
             const existing = Object.keys(await area.getAll()).filter(isTaskKey);

@@ -3,6 +3,8 @@ import { DEFAULT_SETTINGS, type AppSettings } from "../domain/settings";
 import {
     createTask,
     editTask,
+    moveTask as moveTaskTo,
+    nextOrder,
     setTaskCompleted,
     sortTasks,
     validateTaskText,
@@ -26,6 +28,7 @@ export type FocusRequest = { id: string; seq: number } | null;
 
 export const checkboxId = (taskId: string) => `check-${taskId}`;
 export const textId = (taskId: string) => `text-${taskId}`;
+export const handleId = (taskId: string) => `move-${taskId}`;
 export const TASK_INPUT_ID = "task-input";
 export const UNDO_BUTTON_ID = "undo-button";
 
@@ -113,7 +116,8 @@ export function useAppController(services: AppServices, initialSettings: AppSett
     const addTask = async (raw: string): Promise<boolean> => {
         const validation = validateTaskText(raw);
         if (!validation.ok) return false;
-        const task = createTask(validation.text, services.newId(), services.now());
+        const now = services.now();
+        const task = createTask(validation.text, services.newId(), now, nextOrder(tasks, now));
         setSaveFailed(false);
         try {
             await taskRepo.saveTask(task);
@@ -148,6 +152,27 @@ export function useAppController(services: AppServices, initialSettings: AppSett
         if (await commitTask(task, null, () => taskRepo.deleteTask(id))) {
             setDeleted(task);
             requestFocus(UNDO_BUTTON_ID);
+        }
+    };
+
+    /**
+     * Moves an active task to `toIndex` among the active tasks. Shows the new
+     * order at once and puts the old order back if the write fails.
+     */
+    const moveTask = async (id: string, toIndex: number) => {
+        const active = sortTasks(tasks).filter((t) => !t.completed);
+        const changed = moveTaskTo(active, id, toIndex, services.now());
+        if (changed.length === 0) return;
+        const previous = changed.map((t) => findTask(t.id)).filter((t) => t !== null);
+        const put = (list: Task[], items: Task[]) => items.reduce(replaceTask, list);
+        setSaveFailed(false);
+        setTasks((list) => put(list, changed));
+        requestFocus(handleId(id));
+        try {
+            await taskRepo.saveTasks(changed);
+        } catch {
+            setTasks((list) => put(list, previous));
+            setSaveFailed(true);
         }
     };
 
@@ -213,6 +238,7 @@ export function useAppController(services: AppServices, initialSettings: AppSett
         toggleTask,
         editTaskText,
         deleteTask,
+        moveTask,
         undoDelete,
         dismissUndo,
         updateSettings,

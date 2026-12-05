@@ -4,6 +4,8 @@ import {
     editTask,
     isValidTaskId,
     MAX_TASK_LENGTH,
+    moveTask,
+    nextOrder,
     parseTask,
     setTaskCompleted,
     sortTasks,
@@ -67,7 +69,15 @@ describe("task operations", () => {
             createdAt: 100,
             updatedAt: 100,
             completedAt: null,
+            order: 100,
         });
+        expect(createTask("Buy milk", ID_A, 100, 7).order).toBe(7);
+    });
+
+    it("gives a new task an order after every other task", () => {
+        expect(nextOrder([], 100)).toBe(100);
+        expect(nextOrder([createTask("x", ID_A, 1, 500)], 100)).toBe(501);
+        expect(nextOrder([createTask("x", ID_A, 1, 5)], 100)).toBe(100);
     });
 
     it("sets and clears completion timestamps", () => {
@@ -90,13 +100,29 @@ describe("task operations", () => {
 });
 
 describe("sortTasks", () => {
-    const task = (id: string, createdAt: number, completedAt: number | null): Task => ({
+    const task = (
+        id: string,
+        createdAt: number,
+        completedAt: number | null,
+        order = createdAt,
+    ): Task => ({
         id,
         text: id,
         completed: completedAt !== null,
         createdAt,
         updatedAt: createdAt,
         completedAt,
+        order,
+    });
+
+    it("puts active tasks in their own order, before the creation time", () => {
+        const tasks = [task(ID_A, 1, null, 30), task(ID_B, 2, null, 10), task(ID_C, 3, null, 20)];
+        expect(sortTasks(tasks).map((t) => t.id)).toEqual([ID_B, ID_C, ID_A]);
+    });
+
+    it("ignores order for completed tasks", () => {
+        const tasks = [task(ID_A, 1, 50, 1), task(ID_B, 2, 90, 2)];
+        expect(sortTasks(tasks).map((t) => t.id)).toEqual([ID_B, ID_A]);
     });
 
     it("puts active tasks oldest first, then completed most recent first", () => {
@@ -121,6 +147,59 @@ describe("sortTasks", () => {
     });
 });
 
+describe("moveTask", () => {
+    const ID_D = "00000000-0000-4000-8000-00000000000d";
+    const list = (...orders: number[]) =>
+        [ID_A, ID_B, ID_C, ID_D]
+            .slice(0, orders.length)
+            .map((id, i) => createTask(id, id, i, orders[i]));
+    const ids = (tasks: Task[]) => sortTasks(tasks).map((t) => t.id);
+    const apply = (tasks: Task[], changed: Task[]) =>
+        tasks.map((t) => changed.find((c) => c.id === t.id) ?? t);
+
+    it("moves a task down between its new neighbors and changes only that task", () => {
+        const tasks = list(10, 20, 30, 40);
+        const changed = moveTask(tasks, ID_A, 2, 99);
+        expect(changed).toEqual([{ ...tasks[0], order: 35, updatedAt: 99 }]);
+        expect(ids(apply(tasks, changed))).toEqual([ID_B, ID_C, ID_A, ID_D]);
+    });
+
+    it("moves a task to the top and to the bottom", () => {
+        const tasks = list(10, 20, 30);
+        expect(ids(apply(tasks, moveTask(tasks, ID_C, 0, 99)))).toEqual([ID_C, ID_A, ID_B]);
+        expect(ids(apply(tasks, moveTask(tasks, ID_A, 2, 99)))).toEqual([ID_B, ID_C, ID_A]);
+    });
+
+    it("clamps the index and ignores a move to the same place or an unknown ID", () => {
+        const tasks = list(10, 20, 30);
+        expect(ids(apply(tasks, moveTask(tasks, ID_A, 99, 1)))).toEqual([ID_B, ID_C, ID_A]);
+        expect(ids(apply(tasks, moveTask(tasks, ID_C, -5, 1)))).toEqual([ID_C, ID_A, ID_B]);
+        expect(moveTask(tasks, ID_B, 1, 1)).toEqual([]);
+        expect(moveTask(tasks, "missing", 0, 1)).toEqual([]);
+    });
+
+    it("numbers the list again when the neighbors have equal order", () => {
+        const tasks = list(5, 5, 5);
+        const changed = moveTask(tasks, ID_C, 1, 99);
+        expect(ids(apply(tasks, changed))).toEqual([ID_A, ID_C, ID_B]);
+        expect(changed.map((t) => [t.id, t.order])).toEqual([
+            [ID_A, 0],
+            [ID_C, 1],
+            [ID_B, 2],
+        ]);
+    });
+
+    it("keeps working after many moves into the same gap", () => {
+        let tasks = list(0, 1, 2);
+        for (let i = 0; i < 200; i++) {
+            const order = ids(tasks);
+            const last = order[order.length - 1]!;
+            tasks = apply(tasks, moveTask(sortTasks(tasks), last, 1, i));
+            expect(ids(tasks)[1]).toBe(last);
+        }
+    });
+});
+
 describe("parseTask", () => {
     const valid = createTask("Buy milk", ID_A, 100);
 
@@ -141,8 +220,21 @@ describe("parseTask", () => {
         ["a fractional timestamp", { ...valid, updatedAt: 1.5 }],
         ["completed without completedAt", { ...valid, completed: true }],
         ["active with completedAt", { ...valid, completedAt: 5 }],
+        ["a string as order", { ...valid, order: "1" }],
+        ["an infinite order", { ...valid, order: Infinity }],
     ])("rejects %s", (_name, value) => {
         expect(parseTask(value)).toBeNull();
+    });
+
+    it("uses createdAt when order is missing, as in schema 1 data", () => {
+        const old: Record<string, unknown> = { ...valid };
+        delete old.order;
+        expect(parseTask({ ...old, createdAt: 42 })).toEqual({
+            ...valid,
+            createdAt: 42,
+            order: 42,
+        });
+        expect(parseTask({ ...valid, order: -2.5 })).toEqual({ ...valid, order: -2.5 });
     });
 
     it("checks ID format", () => {

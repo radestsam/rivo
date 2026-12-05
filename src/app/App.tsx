@@ -100,6 +100,7 @@ export function App({ services, initialSettings = null }: Props) {
                                 onEdit={app.editTaskText}
                                 onDelete={app.deleteTask}
                                 onEditDone={(id) => app.requestFocus(textId(id))}
+                                onMove={app.moveTask}
                             />
                         </>
                     )}

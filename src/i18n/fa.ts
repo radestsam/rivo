@@ -18,6 +18,8 @@ export const fa: Messages = {
     editTask: (text) => `ویرایش: ${text}`,
     editTaskLabel: "ویرایش کار",
     deleteTask: (text) => `حذف: ${text}`,
+    moveTask: (text) => `جابه‌جایی: ${text}`,
+    moveHint: "برای جابه‌جایی بکشید، یا کلیدهای جهت‌نمای بالا و پایین را بزنید.",
     taskDeleted: "کار حذف شد.",
     undo: "بازگردانی",
     settings: "تنظیمات",
