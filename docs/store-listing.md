@@ -61,7 +61,7 @@ Light, dark or system theme. Open source under the MIT license: https://github.c
 ### Release notes
 
 ```text
-First release in the Firefox Add-ons store.
+Drag tasks to set their order, with the mouse or the keyboard. A new setting shows or hides completed tasks. In Persian, the empty task field now starts on the right.
 ```
 
 ## Persian
