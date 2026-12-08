@@ -5,9 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-08
+
+First listed release on Firefox Add-ons. No code changes. Version 0.3.0 was signed as an
+unlisted build, so Firefox Add-ons cannot list it.
+
 ## [0.3.0] - 2026-12-07
 
-First listed release on Firefox Add-ons. Version 0.1.2 was signed as an unlisted build.
+Signed on Firefox Add-ons as an unlisted build. Use 0.3.1 instead.
 
 ### Added
 
