@@ -26,7 +26,9 @@ account, no server, no analytics and no sync: your tasks stay in your browser.
 
 ## Install
 
-Rivo is not in the browser stores yet. Build it, then load it unpacked:
+**Firefox:** install Rivo from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/rivo/).
+
+Rivo is not in the Chrome or Edge stores yet. To build it and load it unpacked:
 
 ```bash
 pnpm install
@@ -43,12 +45,12 @@ Release zips are attached to each [GitHub Release](https://github.com/radestsam/
 
 ### Chrome Without the Store
 
-Rivo is not in the Chrome Web Store yet. To use it in Chrome:
+Rivo is not in the Chrome Web Store or the Edge Add-ons store yet. To use it in Chrome or Edge:
 
 1. Download `rivo-<version>-chrome.zip` from the latest
    [GitHub Release](https://github.com/radestsam/rivo/releases) and unzip it.
 2. Move the folder to a place where it can stay. Chrome loads Rivo from this folder.
-3. Open `chrome://extensions` and turn on **Developer mode**.
+3. Open `chrome://extensions` (or `edge://extensions` in Edge) and turn on **Developer mode**.
 4. Choose **Load unpacked** and select the folder.
 
 Chrome does not update a Rivo that you load this way. To update, replace the folder
