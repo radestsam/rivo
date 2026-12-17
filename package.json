@@ -32,7 +32,7 @@
         "check:manifest": "node scripts/check-manifest.mjs"
     },
     "dependencies": {
-        "preact": "^11.2.0"
+        "preact": "^11.3.0"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
@@ -42,12 +42,12 @@
         "@testing-library/preact": "^3.2.6",
         "@types/node": "^26.6.11",
         "eslint": "^10.16.0",
-        "eslint-config-prettier": "^10.1.9",
+        "eslint-config-prettier": "^10.2.0",
         "globals": "^17.15.0",
         "jsdom": "^31.0.1",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "typescript": "~6.0.3",
-        "typescript-eslint": "^8.74.0",
+        "typescript-eslint": "^8.75.0",
         "vitest": "^5.1.2",
         "wxt": "^0.21.5"
     }
